@@ -17,6 +17,7 @@ interface Props {
 
 const { person, index, kind } = Astro.props;
 const dialogId = `${kind}-modal-${index}`;
+const photo = `${import.meta.env.BASE_URL}${person.photo.replace(/^\//, "")}`;
 ---
 
 <button
@@ -27,7 +28,7 @@ const dialogId = `${kind}-modal-${index}`;
 >
   <div class="relative aspect-4/5 overflow-hidden">
     <img
-      src={person.photo}
+      src={photo}
       alt={`Portrait de ${person.pseudo}`}
       class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
       loading="lazy"
@@ -76,7 +77,7 @@ const dialogId = `${kind}-modal-${index}`;
     </button>
 
     <img
-      src={person.photo}
+      src={photo}
       alt=""
       class="h-40 w-full rounded-2xl border border-halo object-cover"
       loading="lazy"
