@@ -3,10 +3,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import PersonCard from "../components/PersonCard.astro";
 import ProductCard from "../components/ProductCard.astro";
+import SocialCard from "../components/SocialCard.astro";
+import CountUp from "../components/CountUp.astro";
+import CountUpScript from "../components/CountUpScript.astro";
 import Marquee from "../components/Marquee.astro";
 import {
   team,
-  players,
+  divisions,
   staff,
   heroCounters,
   values,
@@ -15,6 +18,9 @@ import {
   socials,
   partners,
 } from "../data/team";
+
+const featured = products.find((product) => product.featured) ?? products[0];
+const others = products.filter((product) => product !== featured);
 ---
 
 <BaseLayout title={team.tagline}>
@@ -52,7 +58,7 @@ import {
           href="#roster"
           class="nebula-glow font-display rounded-xl bg-nebula px-8 py-3.5 text-sm font-bold tracking-[0.2em] text-void uppercase transition hover:brightness-110"
         >
-          Discover our team
+          Discover our teams
         </a>
         <a
           href="#contact"
@@ -66,7 +72,13 @@ import {
         {
           heroCounters.map((counter) => (
             <div class="glass px-4 py-6">
-              <dd class="font-display text-4xl font-black text-nebula-light">{counter.value}</dd>
+              <dd class="font-display text-4xl font-black text-nebula-light" aria-label={counter.value === null ? "Infinite" : String(counter.value)}>
+                {counter.value === null ? (
+                  <span class="bg-gradient-to-r from-nebula to-comet bg-clip-text text-transparent">∞</span>
+                ) : (
+                  <span data-count={counter.value} data-duration="1800" class="tabular-nums">0</span>
+                )}
+              </dd>
               <dt class="mt-1 text-[11px] font-semibold tracking-[0.25em] text-faint uppercase">
                 {counter.label}
               </dt>
@@ -117,35 +129,97 @@ import {
     </div>
   </section>
 
-  <!-- ROSTER -->
+  <!-- ROSTER — 6 DIVISIONS -->
   <section id="roster" class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
     <div class="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
         step="02 / The players"
-        title="Our roster."
-        subtitle="Meet the players representing White Nebula."
+        title="Our rosters."
+        subtitle="Six divisions, thirty players. Meet the competitors representing White Nebula."
       />
-      <div class="mt-12 grid gap-5 md:grid-cols-3">
-        {players.map((player, index) => <PersonCard person={player} index={index} kind="player" />)}
+
+      <div class="mt-12" role="tablist" aria-label="Divisions">
+        <div class="flex gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {
+            divisions.map((division, index) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${division.id}`}
+                aria-selected={index === 0 ? "true" : "false"}
+                aria-controls={`panel-${division.id}`}
+                data-tab={division.id}
+                class:list={[
+                  "font-display shrink-0 rounded-xl px-5 py-3 text-xs font-bold tracking-[0.2em] uppercase transition",
+                  index === 0
+                    ? "bg-nebula text-void"
+                    : "glass text-dim hover:text-starlight",
+                ]}
+              >
+                {division.name}
+                <span class:list={["ml-2 opacity-70", index === 0 ? "" : "text-nebula"]}>
+                  {division.subtitle}
+                </span>
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="mt-8">
+          {
+            divisions.map((division, index) => (
+              <div
+                id={`panel-${division.id}`}
+                role="tabpanel"
+                aria-labelledby={`tab-${division.id}`}
+                data-panel={division.id}
+                class:list={["grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5", index !== 0 && "hidden"]}
+              >
+                {division.players.map((player, playerIndex) => (
+                  <PersonCard
+                    person={{ ...player }}
+                    index={index * 10 + playerIndex}
+                    kind="player"
+                  />
+                ))}
+              </div>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- STAFF -->
+  <!-- STAFF — 8 MEMBERS -->
   <section id="staff" class="scroll-mt-28 border-t border-halo">
     <div class="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
         step="03 / The people behind"
         title="Our staff."
-        subtitle="The team working behind the scenes to keep the Nebula moving forward."
+        subtitle="Eight people working behind the scenes to keep the Nebula moving forward."
       />
-      <div class="mt-12 grid gap-5 md:grid-cols-3">
-        {staff.map((member, index) => <PersonCard person={member} index={index} kind="staff" />)}
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          staff.map((member, index) => (
+            <PersonCard
+              person={{
+                pseudo: member.name,
+                name: member.role,
+                role: "Nebula Staff",
+                photo: member.photo,
+                bio: member.bio,
+                tag: member.tag,
+              }}
+              index={index}
+              kind="staff"
+            />
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <!-- STATS -->
+  <!-- STATS — COUNT UP -->
   <section id="stats" class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
     <div class="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
@@ -156,36 +230,92 @@ import {
       <dl class="mt-12 grid grid-cols-2 gap-5 lg:grid-cols-4">
         {
           statistics.map((statistic) => (
-            <div class="glass glass-hover p-8 text-center">
-              <dd class="font-display text-5xl font-black text-starlight">
-                {statistic.value}
-                <span class="text-nebula">{statistic.suffix}</span>
-              </dd>
-              <dt class="mt-2 text-[11px] font-semibold tracking-[0.25em] text-faint uppercase">
-                {statistic.label}
-              </dt>
-            </div>
+            <CountUp value={statistic.value} suffix={statistic.suffix} label={statistic.label} />
           ))
         }
       </dl>
     </div>
   </section>
 
-  <!-- SHOP -->
-  <section id="shop" class="scroll-mt-28 border-t border-halo">
-    <div class="mx-auto max-w-6xl px-6 py-24">
-      <SectionHeading
-        step="05 / Official merchandise"
-        title="The shop."
-        subtitle="Represent the Nebula. Wear the ambition."
-      />
-      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {products.map((product) => <ProductCard product={product} />)}
+  <!-- SHOP — MISE EN AVANT -->
+  <section id="shop" class="relative scroll-mt-28 overflow-hidden border-t border-halo">
+    <div
+      class="pointer-events-none absolute top-[-30%] right-[-10%] size-[28rem] rounded-full bg-nebula/10 blur-[130px]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="relative mx-auto max-w-6xl px-6 py-24">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading
+          step="05 / Official merchandise"
+          title="The shop."
+          subtitle="Represent the Nebula. Wear the ambition."
+        />
+        <a
+          href="#"
+          class="font-display rounded-xl border border-nebula/40 bg-nebula/10 px-6 py-3 text-xs font-bold tracking-[0.25em] text-nebula-light uppercase transition hover:bg-nebula/20"
+        >
+          View full shop
+        </a>
+      </div>
+
+      <a
+        href={featured.url}
+        class="glass glass-hover nebula-glow group mt-12 grid gap-0 overflow-hidden md:grid-cols-2"
+      >
+        <div class="relative grid min-h-64 place-items-center overflow-hidden bg-gradient-to-br from-[#141d3a] via-[#0d1226] to-void">
+          <span
+            class="size-28 rounded-full bg-gradient-to-br from-nebula/50 via-quasar/40 to-comet/40 blur-lg transition-transform duration-500 group-hover:scale-125"
+            aria-hidden="true"
+          >
+          </span>
+          <span class="font-display absolute top-5 left-5 rounded-lg bg-nebula px-3 py-1.5 text-[11px] font-bold tracking-[0.25em] text-void uppercase">
+            New drop
+          </span>
+        </div>
+        <div class="flex flex-col justify-center p-10">
+          <p class="eyebrow">{featured.category}</p>
+          <h3 class="font-display mt-3 text-4xl font-black tracking-wide text-starlight uppercase transition-colors group-hover:text-nebula-light">
+            {featured.name}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-dim">{featured.description}</p>
+          <div class="mt-6 flex items-center gap-5">
+            <span class="font-display text-3xl font-black text-nebula-light">{featured.price}</span>
+            <span class="font-display rounded-xl bg-nebula px-6 py-3 text-xs font-bold tracking-[0.25em] text-void uppercase transition group-hover:brightness-110">
+              Buy now
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        {
+          others.map((product) => (
+            <a href={product.url} class="glass glass-hover group flex items-center gap-6 p-6">
+              <span
+                class="grid size-24 shrink-0 place-items-center rounded-2xl border border-halo bg-white/[0.02]"
+                aria-hidden="true"
+              >
+                <span class="size-10 rounded-full bg-gradient-to-br from-nebula/40 via-quasar/30 to-comet/30 blur-md transition-transform duration-500 group-hover:scale-125" />
+              </span>
+              <div class="min-w-0">
+                <p class="text-[11px] font-semibold tracking-[0.25em] text-faint uppercase">
+                  {product.category}
+                </p>
+                <h3 class="font-display mt-1 text-xl font-bold tracking-wide text-starlight uppercase transition-colors group-hover:text-nebula-light">
+                  {product.name}
+                </h3>
+                <p class="mt-1 text-xs text-dim">{product.description}</p>
+                <p class="font-display mt-2 text-lg font-bold text-nebula-light">{product.price}</p>
+              </div>
+            </a>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <!-- SOCIALS -->
+  <!-- SOCIALS — DISCORD / YOUTUBE / TIKTOK -->
   <section id="socials" class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
     <div class="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
@@ -193,45 +323,60 @@ import {
         title="Our socials."
         subtitle="Follow our journey across the galaxy."
       />
-      <div class="mt-12 grid gap-5 sm:grid-cols-3">
-        {
-          socials.map((social) => (
-            <a href={social.url} target="_blank" rel="noopener noreferrer" class="glass glass-hover group p-8 text-center">
-              <h3 class="font-display text-2xl font-bold tracking-[0.2em] text-starlight uppercase transition-colors group-hover:text-nebula-light">
-                {social.name}
-              </h3>
-              <p class="mt-2 text-xs text-dim">{social.description}</p>
-              <span class="font-display mt-5 inline-block text-xs font-semibold tracking-[0.25em] text-nebula uppercase">
-                Follow →
-              </span>
-            </a>
-          ))
-        }
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {socials.map((social) => <SocialCard social={social} />)}
       </div>
     </div>
   </section>
 
-  <!-- PARTNERS -->
-  <section id="partners" class="scroll-mt-28 border-t border-halo">
-    <div class="mx-auto max-w-6xl px-6 py-24">
+  <!-- PARTNERS — MISE EN AVANT -->
+  <section id="partners" class="relative scroll-mt-28 overflow-hidden border-t border-halo">
+    <div
+      class="pointer-events-none absolute bottom-[-30%] left-[-10%] size-[26rem] rounded-full bg-quasar/10 blur-[120px]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="relative mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
         step="07 / Our allies"
         title="Our partners."
         subtitle="Together, we go beyond the stars."
       />
-      <div class="mt-12 grid gap-5 sm:grid-cols-3">
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {
           partners.map((partner) => (
             <a
               href={partner.url}
-              class="glass glass-hover grid place-items-center px-6 py-12"
+              class="glass glass-hover group grid aspect-3/4 place-items-center p-8 text-center"
             >
-              <span class="font-display text-sm font-bold tracking-[0.3em] text-silver uppercase">
-                {partner.name}
-              </span>
+              <div>
+                <span class="font-display block text-lg font-black tracking-[0.3em] text-silver uppercase transition-colors group-hover:text-nebula-light">
+                  {partner.name}
+                </span>
+                <span class="mt-3 block h-px w-12 mx-auto bg-nebula/40 transition-all duration-300 group-hover:w-24 group-hover:bg-nebula" aria-hidden="true"></span>
+                <span class="font-display mt-3 block text-[10px] font-semibold tracking-[0.3em] text-faint uppercase">
+                  Official partner
+                </span>
+              </div>
             </a>
           ))
         }
+        <a
+          href={`mailto:${team.email}`}
+          class="group grid aspect-3/4 place-items-center rounded-2xl border border-dashed border-nebula/40 bg-nebula/5 p-8 text-center transition hover:border-nebula hover:bg-nebula/10"
+        >
+          <div>
+            <span class="font-display grid size-12 mx-auto place-items-center rounded-full border border-nebula/40 text-nebula transition group-hover:scale-110" aria-hidden="true">
+              <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" d="M12 5v14m-7-7h14"></path>
+              </svg>
+            </span>
+            <span class="font-display mt-5 block text-sm font-bold tracking-[0.25em] text-nebula-light uppercase">
+              Become a partner
+            </span>
+            <span class="mt-2 block text-xs text-dim">Let's build something together.</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -266,4 +411,28 @@ import {
       <p class="mt-6 text-xs text-faint">{team.email}</p>
     </div>
   </section>
+
+  <CountUpScript />
+
+  <script>
+    const tabs = document.querySelectorAll<HTMLButtonElement>("[data-tab]");
+    const panels = document.querySelectorAll<HTMLElement>("[data-panel]");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const id = tab.dataset.tab;
+        tabs.forEach((other) => {
+          const active = other === tab;
+          other.setAttribute("aria-selected", String(active));
+          other.classList.toggle("bg-nebula", active);
+          other.classList.toggle("text-void", active);
+          other.classList.toggle("glass", !active);
+          other.classList.toggle("text-dim", !active);
+        });
+        panels.forEach((panel) => {
+          panel.classList.toggle("hidden", panel.dataset.panel !== id);
+        });
+      });
+    });
+  </script>
 </BaseLayout>
