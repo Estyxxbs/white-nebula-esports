@@ -1,0 +1,269 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import PersonCard from "../components/PersonCard.astro";
+import ProductCard from "../components/ProductCard.astro";
+import Marquee from "../components/Marquee.astro";
+import {
+  team,
+  players,
+  staff,
+  heroCounters,
+  values,
+  statistics,
+  products,
+  socials,
+  partners,
+} from "../data/team";
+---
+
+<BaseLayout title={team.tagline}>
+  <!-- HERO -->
+  <section id="home" class="relative flex min-h-screen items-center overflow-hidden">
+    <div
+      class="animate-drift pointer-events-none absolute top-[-20%] left-1/2 h-[34rem] w-[52rem] -translate-x-1/2 rounded-full bg-[#3d528f]/25 blur-[140px]"
+      aria-hidden="true"
+    >
+    </div>
+    <div
+      class="pointer-events-none absolute right-[-10%] bottom-[-10%] size-[26rem] rounded-full bg-quasar/10 blur-[120px]"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="relative z-10 mx-auto w-full max-w-6xl px-6 pt-36 pb-24 text-center">
+      <p class="eyebrow !text-nebula-light/80">Professional esports organization</p>
+      <h1
+        class="font-display text-glow mt-6 text-7xl leading-[0.95] font-black tracking-wide text-starlight uppercase sm:text-8xl lg:text-9xl"
+      >
+        Beyond the<br />
+        <span class="bg-gradient-to-r from-nebula via-nebula-light to-comet bg-clip-text text-transparent">
+          stars.
+        </span>
+      </h1>
+      <p
+        class="font-display mx-auto mt-6 max-w-xl text-sm font-semibold tracking-[0.3em] text-dim uppercase"
+      >
+        {team.slogan}
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="#roster"
+          class="nebula-glow font-display rounded-xl bg-nebula px-8 py-3.5 text-sm font-bold tracking-[0.2em] text-void uppercase transition hover:brightness-110"
+        >
+          Discover our team
+        </a>
+        <a
+          href="#contact"
+          class="font-display glass rounded-xl px-8 py-3.5 text-sm font-bold tracking-[0.2em] text-starlight uppercase transition hover:border-nebula/40"
+        >
+          Get in touch
+        </a>
+      </div>
+
+      <dl class="mx-auto mt-20 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
+        {
+          heroCounters.map((counter) => (
+            <div class="glass px-4 py-6">
+              <dd class="font-display text-4xl font-black text-nebula-light">{counter.value}</dd>
+              <dt class="mt-1 text-[11px] font-semibold tracking-[0.25em] text-faint uppercase">
+                {counter.label}
+              </dt>
+            </div>
+          ))
+        }
+      </dl>
+
+      <p class="mt-16 text-[10px] font-semibold tracking-[0.4em] text-faint uppercase">
+        Scroll to explore
+      </p>
+    </div>
+  </section>
+
+  <Marquee />
+
+  <!-- ABOUT -->
+  <section id="about" class="scroll-mt-28">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <div class="grid items-center gap-14 lg:grid-cols-2">
+        <div>
+          <SectionHeading step="01 / Who we are" title="Our identity." subtitle="A vision beyond limits." />
+          <p class="font-display mt-10 text-3xl leading-tight font-bold tracking-wide text-starlight uppercase">
+            Built to reach<br />
+            <span class="text-nebula">the stars.</span>
+          </p>
+        </div>
+        <div>
+          <p class="text-sm leading-relaxed text-silver">
+            White Nebula is an esports organization driven by passion, ambition and competition.
+            Our goal is to create a strong community, develop talented players and compete at the
+            highest level.
+          </p>
+          <p class="font-display mt-6 text-lg font-semibold tracking-[0.2em] text-dim uppercase">
+            One team. One vision. Infinite possibilities.
+          </p>
+          <ul class="mt-8 flex flex-wrap gap-3">
+            {
+              values.map((value) => (
+                <li class="font-display glass rounded-full px-5 py-2 text-xs font-bold tracking-[0.25em] text-nebula-light uppercase">
+                  {value}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROSTER -->
+  <section id="roster" class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeading
+        step="02 / The players"
+        title="Our roster."
+        subtitle="Meet the players representing White Nebula."
+      />
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {players.map((player, index) => <PersonCard person={player} index={index} kind="player" />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- STAFF -->
+  <section id="staff" class="scroll-mt-28 border-t border-halo">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeading
+        step="03 / The people behind"
+        title="Our staff."
+        subtitle="The team working behind the scenes to keep the Nebula moving forward."
+      />
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {staff.map((member, index) => <PersonCard person={member} index={index} kind="staff" />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats" class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeading
+        step="04 / Our performance"
+        title="The numbers."
+        subtitle="Our journey. Our ambition. Our results."
+      />
+      <dl class="mt-12 grid grid-cols-2 gap-5 lg:grid-cols-4">
+        {
+          statistics.map((statistic) => (
+            <div class="glass glass-hover p-8 text-center">
+              <dd class="font-display text-5xl font-black text-starlight">
+                {statistic.value}
+                <span class="text-nebula">{statistic.suffix}</span>
+              </dd>
+              <dt class="mt-2 text-[11px] font-semibold tracking-[0.25em] text-faint uppercase">
+                {statistic.label}
+              </dt>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shop" class="scroll-mt-28 border-t border-halo">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeading
+        step="05 / Official merchandise"
+        title="The shop."
+        subtitle="Represent the Nebula. Wear the ambition."
+      />
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {products.map((product) => <ProductCard product={product} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIALS -->
+  <section id="socials" class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeading
+        step="06 / Stay connected"
+        title="Our socials."
+        subtitle="Follow our journey across the galaxy."
+      />
+      <div class="mt-12 grid gap-5 sm:grid-cols-3">
+        {
+          socials.map((social) => (
+            <a href={social.url} target="_blank" rel="noopener noreferrer" class="glass glass-hover group p-8 text-center">
+              <h3 class="font-display text-2xl font-bold tracking-[0.2em] text-starlight uppercase transition-colors group-hover:text-nebula-light">
+                {social.name}
+              </h3>
+              <p class="mt-2 text-xs text-dim">{social.description}</p>
+              <span class="font-display mt-5 inline-block text-xs font-semibold tracking-[0.25em] text-nebula uppercase">
+                Follow →
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section id="partners" class="scroll-mt-28 border-t border-halo">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeading
+        step="07 / Our allies"
+        title="Our partners."
+        subtitle="Together, we go beyond the stars."
+      />
+      <div class="mt-12 grid gap-5 sm:grid-cols-3">
+        {
+          partners.map((partner) => (
+            <a
+              href={partner.url}
+              class="glass glass-hover grid place-items-center px-6 py-12"
+            >
+              <span class="font-display text-sm font-bold tracking-[0.3em] text-silver uppercase">
+                {partner.name}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section id="contact" class="relative scroll-mt-28 overflow-hidden border-t border-halo bg-white/[0.015]">
+    <div
+      class="pointer-events-none absolute bottom-[-40%] left-1/2 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-nebula/10 blur-[120px]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="relative mx-auto max-w-6xl px-6 py-28 text-center">
+      <p class="eyebrow">08 / Join the universe</p>
+      <h2
+        class="font-display text-glow mt-4 text-5xl font-black tracking-wide text-starlight uppercase sm:text-6xl"
+      >
+        Ready to go<br />
+        <span class="bg-gradient-to-r from-nebula via-nebula-light to-comet bg-clip-text text-transparent">
+          beyond?
+        </span>
+      </h2>
+      <p class="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-dim">
+        Interested in joining our organization or becoming a partner? Get in touch with
+        White Nebula.
+      </p>
+      <a
+        href={`mailto:${team.email}`}
+        class="nebula-glow font-display mt-10 inline-block rounded-xl bg-nebula px-10 py-4 text-sm font-bold tracking-[0.25em] text-void uppercase transition hover:brightness-110"
+      >
+        Contact us
+      </a>
+      <p class="mt-6 text-xs text-faint">{team.email}</p>
+    </div>
+  </section>
+</BaseLayout>

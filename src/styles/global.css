@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #05060b;
+  --color-abyss: #0b0f1a;
+  --color-starlight: #f5f7ff;
+  --color-silver: #c8d0e0;
+  --color-nebula: #9eb7ff;
+  --color-nebula-light: #c4d5ff;
+  --color-comet: #a9e4ff;
+  --color-quasar: #927be4;
+  --color-mist: #e9edf7;
+  --color-dim: #8b94a8;
+  --color-faint: #5d6678;
+  --color-halo: rgba(195, 211, 255, 0.1);
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --animate-drift: drift 26s ease-in-out infinite alternate;
+  --animate-marquee: marquee 28s linear infinite;
+
+  @keyframes drift {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(4%, -3%, 0) scale(1.08);
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(61, 82, 143, 0.22), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 8% 30%, rgba(99, 112, 190, 0.07), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 95% 65%, rgba(80, 145, 210, 0.06), transparent 60%),
+    var(--color-void);
+  color: var(--color-mist);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #a8bdff;
+  color: #080a10;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #05060b;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #aabfff, #596a9d);
+  border-radius: 10px;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility glass {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--color-halo);
+  border-radius: 1.125rem;
+  backdrop-filter: blur(12px);
+}
+
+@utility glass-hover {
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(190, 213, 255, 0.35);
+    transform: translateY(-4px);
+  }
+}
+
+@utility text-glow {
+  text-shadow: 0 0 32px rgba(158, 183, 255, 0.45);
+}
+
+@utility nebula-glow {
+  box-shadow: 0 0 60px -12px rgba(120, 157, 255, 0.45);
+}
+
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-nebula);
+}

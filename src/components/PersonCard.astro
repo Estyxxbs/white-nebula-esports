@@ -1,0 +1,105 @@
+---
+import type { Person } from "../data/team";
+
+interface Props {
+  person: Person;
+  index: number;
+  kind: "player" | "staff";
+}
+
+const { person, index, kind } = Astro.props;
+const initials = person.name
+  .split(" ")
+  .map((part) => part[0])
+  .join("")
+  .slice(0, 2)
+  .toUpperCase();
+const dialogId = `${kind}-modal-${index}`;
+---
+
+<button
+  type="button"
+  class="glass glass-hover group w-full p-6 text-left"
+  data-modal-target={dialogId}
+  aria-haspopup="dialog"
+>
+  <div class="flex items-center gap-4">
+    <span
+      class="font-display grid size-14 shrink-0 place-items-center rounded-2xl border border-halo bg-white/5 text-lg font-bold text-nebula-light"
+      aria-hidden="true"
+    >
+      {initials}
+    </span>
+    <div class="min-w-0">
+      <h3 class="font-display truncate text-xl font-bold tracking-wide text-starlight uppercase">
+        {person.name}
+      </h3>
+      <p class="text-xs font-medium tracking-[0.2em] text-nebula uppercase">{person.role}</p>
+    </div>
+  </div>
+  <p class="mt-4 truncate text-xs text-faint">{person.tag}</p>
+  <span
+    class="font-display mt-4 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-dim uppercase transition-colors group-hover:text-nebula-light"
+  >
+    View profile
+    <svg class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"></path>
+    </svg>
+  </span>
+</button>
+
+<dialog id={dialogId} class="person-modal m-auto w-[min(92vw,28rem)] rounded-3xl bg-transparent p-0 backdrop:bg-black/70">
+  <div class="glass nebula-glow relative p-8">
+    <button
+      type="button"
+      class="absolute top-4 right-4 grid size-9 place-items-center rounded-full border border-halo text-dim transition hover:text-starlight"
+      data-modal-close
+      aria-label="Close"
+    >
+      <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+
+    <span
+      class="font-display grid size-16 place-items-center rounded-2xl border border-halo bg-white/5 text-xl font-bold text-nebula-light"
+      aria-hidden="true"
+    >
+      {initials}
+    </span>
+    <p class="eyebrow mt-5">{kind === "player" ? "Player" : "Staff"}</p>
+    <h3 class="font-display mt-2 text-3xl font-bold tracking-wide text-starlight uppercase">
+      {person.name}
+    </h3>
+    <p class="mt-1 text-sm font-semibold tracking-[0.2em] text-nebula uppercase">{person.role}</p>
+    <p class="mt-5 text-sm leading-relaxed text-dim">{person.bio}</p>
+    {
+      person.socials && person.socials.length > 0 && (
+        <div class="mt-6 flex flex-wrap gap-2">
+          {person.socials.map((social) => (
+            <a
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-display rounded-lg border border-halo bg-white/5 px-4 py-2 text-xs font-semibold tracking-[0.2em] text-silver uppercase transition hover:border-nebula/40 hover:text-nebula-light"
+            >
+              {social.name}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</dialog>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-modal-target]").forEach((card) => {
+    const modal = document.getElementById(card.dataset.modalTarget ?? "");
+    if (!(modal instanceof HTMLDialogElement)) return;
+    card.addEventListener("click", () => modal.showModal());
+    modal.querySelector("[data-modal-close]")?.addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) modal.close();
+    });
+  });
+</script>
