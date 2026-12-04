@@ -90,7 +90,11 @@ const photo = `${import.meta.env.BASE_URL}${person.photo.replace(/^\//, "")}`;
     <h3 class="font-display mt-2 text-3xl font-bold tracking-wide text-starlight uppercase">
       {person.pseudo}
     </h3>
-    <p class="mt-1 text-sm font-medium text-silver">{person.name ?? person.role}</p>
+    {
+      person.name && (
+        <p class="mt-1 text-sm font-medium text-silver">{person.name}</p>
+      )
+    }
     <p class="mt-1 text-xs font-semibold tracking-[0.2em] text-nebula uppercase">{person.role}</p>
     <p class="mt-5 text-sm leading-relaxed text-dim">{person.bio}</p>
     {
