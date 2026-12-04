@@ -12,15 +12,27 @@ import {
   team,
   divisions,
   staff,
-  heroCounters,
   values,
-  statistics,
   upcomingMatches,
   recentResults,
   products,
   socials,
   partners,
 } from "../data/team";
+
+const totalPlayers = divisions.reduce((count, division) => count + division.players.length, 0);
+const heroCounters = [
+  { value: totalPlayers as number | null, label: "Players" },
+  { value: staff.length, label: "Staff" },
+  { value: divisions.length, label: "Rosters" },
+  { value: null, label: "Ambition" },
+];
+const statistics = [
+  { value: totalPlayers as number | null, suffix: "", label: "Competitive players" },
+  { value: staff.length, suffix: "", label: "Staff members" },
+  { value: divisions.length, suffix: "", label: "Active rosters" },
+  { value: null, suffix: "", label: "Ambitions" },
+];
 
 const featured = products.find((product) => product.featured) ?? products[0];
 const others = products.filter((product) => product !== featured);
@@ -138,7 +150,7 @@ const others = products.filter((product) => product !== featured);
       <SectionHeading
         step="02 / The players"
         title="Our rosters."
-        subtitle="Six divisions, thirty players. Meet the competitors representing White Nebula."
+        subtitle={`${divisions.length} rosters, ${totalPlayers} players. Meet the competitors representing White Nebula.`}
       />
 
       <div class="mt-12" role="tablist" aria-label="Divisions">
@@ -178,13 +190,33 @@ const others = products.filter((product) => product !== featured);
                 data-panel={division.id}
                 class:list={["grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5", index !== 0 && "hidden"]}
               >
-                {division.players.map((player, playerIndex) => (
-                  <PersonCard
-                    person={{ ...player }}
-                    index={index * 10 + playerIndex}
-                    kind="player"
-                  />
-                ))}
+                {
+                  division.players.length === 0 ? (
+                    <div class="glass grid place-items-center rounded-2xl p-10 text-center sm:col-span-2 lg:col-span-3 xl:col-span-5">
+                      <div>
+                        <span class="font-display grid size-12 place-items-center rounded-full border border-nebula/40 text-nebula mx-auto" aria-hidden="true">
+                          <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" d="M12 5v14m-7-7h14"></path>
+                          </svg>
+                        </span>
+                        <p class="font-display mt-4 text-sm font-bold tracking-[0.25em] text-starlight uppercase">
+                          Roster announcement coming soon
+                        </p>
+                        <p class="mt-2 text-xs text-dim">
+                          The {division.name} line-up will be revealed here. Stay tuned.
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    division.players.map((player, playerIndex) => (
+                      <PersonCard
+                        person={{ ...player }}
+                        index={index * 10 + playerIndex}
+                        kind="player"
+                      />
+                    ))
+                  )
+                }
               </div>
             ))
           }

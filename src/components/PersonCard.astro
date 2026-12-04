@@ -1,7 +1,7 @@
 ---
 export type PersonCardData = {
   pseudo: string;
-  name: string;
+  name?: string;
   role: string;
   photo: string;
   bio: string;
@@ -51,7 +51,11 @@ const photo = `${import.meta.env.BASE_URL}${person.photo.replace(/^\//, "")}`;
     <h3 class="font-display text-2xl font-bold tracking-wide text-starlight uppercase">
       {person.pseudo}
     </h3>
-    <p class="mt-0.5 truncate text-xs font-medium tracking-wide text-silver">{person.name}</p>
+    {
+      person.name && (
+        <p class="mt-0.5 truncate text-xs font-medium tracking-wide text-silver">{person.name}</p>
+      )
+    }
     <span
       class="font-display mt-3 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.25em] text-dim uppercase transition-colors group-hover:text-nebula"
     >
@@ -86,7 +90,7 @@ const photo = `${import.meta.env.BASE_URL}${person.photo.replace(/^\//, "")}`;
     <h3 class="font-display mt-2 text-3xl font-bold tracking-wide text-starlight uppercase">
       {person.pseudo}
     </h3>
-    <p class="mt-1 text-sm font-medium text-silver">{person.name}</p>
+    <p class="mt-1 text-sm font-medium text-silver">{person.name ?? person.role}</p>
     <p class="mt-1 text-xs font-semibold tracking-[0.2em] text-nebula uppercase">{person.role}</p>
     <p class="mt-5 text-sm leading-relaxed text-dim">{person.bio}</p>
     {
