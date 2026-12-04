@@ -1,5 +1,6 @@
 ---
 import { team, nav } from "../data/team";
+import AmbientAudio from "./AmbientAudio.astro";
 ---
 
 <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -33,12 +34,15 @@ import { team, nav } from "../data/team";
         }
       </nav>
 
-      <a
-        href="#contact"
-        class="nebula-glow font-display hidden rounded-xl bg-nebula px-5 py-2.5 text-sm font-bold tracking-[0.14em] text-void uppercase transition hover:brightness-110 lg:block"
-      >
-        Join us
-      </a>
+      <div class="flex items-center gap-2">
+        <AmbientAudio />
+        <a
+          href="#contact"
+          class="nebula-glow font-display hidden rounded-xl bg-nebula px-5 py-2.5 text-sm font-bold tracking-[0.14em] text-void uppercase transition hover:brightness-110 lg:block"
+        >
+          Join us
+        </a>
+      </div>
 
       <button id="menu-btn" class="text-silver lg:hidden" aria-label="Open menu" aria-expanded="false">
         <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
