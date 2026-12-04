@@ -192,14 +192,14 @@ const others = products.filter((product) => product !== featured);
 
         <div class="mt-8 flex flex-wrap justify-end gap-2">
           {
-            divisions.map((division) => (
+            divisions.map((division, linkIndex) => (
               <a
                 href={`/roster/${division.id}`}
                 data-division-link={division.id}
                 class:list={[
                   "font-display rounded-lg px-4 py-2 text-[11px] font-bold tracking-[0.2em] uppercase transition",
                   "border border-nebula/40 bg-nebula/10 text-nebula-light hover:bg-nebula/20",
-                  index !== 0 && "hidden",
+                  linkIndex !== 0 && "hidden",
                 ]}
               >
                 {division.name} — {division.subtitle} →
