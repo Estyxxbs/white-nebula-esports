@@ -7,6 +7,7 @@ import SocialCard from "../components/SocialCard.astro";
 import CountUp from "../components/CountUp.astro";
 import CountUpScript from "../components/CountUpScript.astro";
 import Marquee from "../components/Marquee.astro";
+import MatchRow from "../components/MatchRow.astro";
 import {
   team,
   divisions,
@@ -14,6 +15,8 @@ import {
   heroCounters,
   values,
   statistics,
+  upcomingMatches,
+  recentResults,
   products,
   socials,
   partners,
@@ -186,6 +189,24 @@ const others = products.filter((product) => product !== featured);
             ))
           }
         </div>
+
+        <div class="mt-8 flex flex-wrap justify-end gap-2">
+          {
+            divisions.map((division) => (
+              <a
+                href={`/roster/${division.id}`}
+                data-division-link={division.id}
+                class:list={[
+                  "font-display rounded-lg px-4 py-2 text-[11px] font-bold tracking-[0.2em] uppercase transition",
+                  "border border-nebula/40 bg-nebula/10 text-nebula-light hover:bg-nebula/20",
+                  index !== 0 && "hidden",
+                ]}
+              >
+                {division.name} — {division.subtitle} →
+              </a>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>
@@ -237,6 +258,36 @@ const others = products.filter((product) => product !== featured);
     </div>
   </section>
 
+  <!-- MATCHS -->
+  <section id="matchs" class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeading
+        step="05 / Matchday"
+        title="The schedule."
+        subtitle="Follow every battle. Every result counts. All matches are streamed live."
+      />
+      <div class="mt-12 grid gap-10 lg:grid-cols-2">
+        <div>
+          <h3 class="font-display flex items-center gap-3 text-lg font-bold tracking-[0.2em] text-starlight uppercase">
+            <span class="size-2 animate-pulse rounded-full bg-nebula" aria-hidden="true"></span>
+            Upcoming matches
+          </h3>
+          <div class="mt-6 space-y-3">
+            {upcomingMatches.map((match) => <MatchRow match={match} />)}
+          </div>
+        </div>
+        <div>
+          <h3 class="font-display text-lg font-bold tracking-[0.2em] text-dim uppercase">
+            Recent results
+          </h3>
+          <div class="mt-6 space-y-3">
+            {recentResults.map((match) => <MatchRow match={match} />)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- SHOP — MISE EN AVANT -->
   <section id="shop" class="relative scroll-mt-28 overflow-hidden border-t border-halo">
     <div
@@ -247,7 +298,7 @@ const others = products.filter((product) => product !== featured);
     <div class="relative mx-auto max-w-6xl px-6 py-24">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <SectionHeading
-          step="05 / Official merchandise"
+          step="06 / Official merchandise"
           title="The shop."
           subtitle="Represent the Nebula. Wear the ambition."
         />
@@ -319,7 +370,7 @@ const others = products.filter((product) => product !== featured);
   <section id="socials" class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
     <div class="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
-        step="06 / Stay connected"
+        step="07 / Stay connected"
         title="Our socials."
         subtitle="Follow our journey across the galaxy."
       />
@@ -338,7 +389,7 @@ const others = products.filter((product) => product !== featured);
     </div>
     <div class="relative mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
-        step="07 / Our allies"
+        step="08 / Our allies"
         title="Our partners."
         subtitle="Together, we go beyond the stars."
       />
@@ -389,7 +440,7 @@ const others = products.filter((product) => product !== featured);
     >
     </div>
     <div class="relative mx-auto max-w-6xl px-6 py-28 text-center">
-      <p class="eyebrow">08 / Join the universe</p>
+      <p class="eyebrow">09 / Join the universe</p>
       <h2
         class="font-display text-glow mt-4 text-5xl font-black tracking-wide text-starlight uppercase sm:text-6xl"
       >
@@ -431,6 +482,9 @@ const others = products.filter((product) => product !== featured);
         });
         panels.forEach((panel) => {
           panel.classList.toggle("hidden", panel.dataset.panel !== id);
+        });
+        document.querySelectorAll("[data-division-link]").forEach((link) => {
+          (link as HTMLElement).classList.toggle("hidden", link.getAttribute("data-division-link") !== id);
         });
       });
     });

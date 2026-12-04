@@ -1,0 +1,63 @@
+---
+import type { Match } from "../data/team";
+
+interface Props {
+  match: Match;
+}
+
+const { match } = Astro.props;
+
+const date = new Date(`${match.date}T${match.time}:00`);
+const dateLabel = date.toLocaleDateString("en-GB", {
+  weekday: "short",
+  day: "2-digit",
+  month: "short",
+});
+
+const isUpcoming = match.status === "upcoming";
+const statusStyle = isUpcoming
+  ? "border-nebula/40 bg-nebula/10 text-nebula-light"
+  : match.status === "win"
+    ? "border-emerald-400/40 bg-emerald-400/10 text-emerald-300"
+    : "border-red-400/40 bg-red-400/10 text-red-300";
+const statusLabel = isUpcoming ? "Upcoming" : match.status === "win" ? "Victory" : "Defeat";
+const divisionName = match.division
+  .split("-")
+  .map((part) => (part === "academy" ? "Academy" : part.charAt(0).toUpperCase() + part.slice(1)))
+  .join(" ");
+---
+
+<article class="glass glass-hover flex items-center gap-4 p-4 sm:p-5">
+  <span
+    class="font-display grid size-12 shrink-0 place-items-center rounded-xl border border-halo bg-white/5 text-xs font-bold tracking-widest text-silver"
+    aria-hidden="true"
+  >
+    {match.tag}
+  </span>
+
+  <div class="min-w-0 flex-1">
+    <p class="truncate text-sm font-semibold text-starlight">
+      <span class="text-nebula-light">WN</span>
+      <span class="text-faint">vs</span>
+      {match.opponent}
+    </p>
+    <p class="truncate text-xs text-dim">
+      {divisionName} · {match.competition}
+    </p>
+  </div>
+
+  <div class="hidden shrink-0 text-right sm:block">
+    <p class="text-xs font-medium text-silver capitalize">{dateLabel}</p>
+    <p class="text-xs text-faint">{match.time} CET</p>
+  </div>
+
+  {
+    match.score && (
+      <span class="font-display shrink-0 text-xl font-black text-starlight">{match.score}</span>
+    )
+  }
+
+  <span class:list={["font-display shrink-0 rounded-lg border px-3 py-1.5 text-[10px] font-bold tracking-[0.2em] uppercase", statusStyle]}>
+    {statusLabel}
+  </span>
+</article>

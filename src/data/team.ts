@@ -40,13 +40,136 @@ export const team = {
 };
 
 export const nav = [
-  { href: "#home", label: "Home" },
-  { href: "#roster", label: "Roster" },
-  { href: "#staff", label: "Staff" },
-  { href: "#stats", label: "Stats" },
-  { href: "#shop", label: "Shop" },
-  { href: "#socials", label: "Socials" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#home", label: "Home" },
+  { href: "/#roster", label: "Roster" },
+  { href: "/#matchs", label: "Matchs" },
+  { href: "/#staff", label: "Staff" },
+  { href: "/#shop", label: "Shop" },
+  { href: "/#socials", label: "Socials" },
+  { href: "/#contact", label: "Contact" },
+];
+
+export type Match = {
+  id: string;
+  division: string;
+  opponent: string;
+  tag: string;
+  competition: string;
+  date: string;
+  time: string;
+  status: "upcoming" | "win" | "loss";
+  score?: string;
+};
+
+export const upcomingMatches: Match[] = [
+  {
+    id: "m1",
+    division: "brawl-stars",
+    opponent: "Quantum Wolves",
+    tag: "QW",
+    competition: "BSC 2026 — Monthly Qualifier",
+    date: "2026-12-06",
+    time: "20:00",
+    status: "upcoming",
+  },
+  {
+    id: "m2",
+    division: "clash-royale",
+    opponent: "Solar Flare",
+    tag: "SLF",
+    competition: "CRL Challenge — Stage 3",
+    date: "2026-12-07",
+    time: "21:00",
+    status: "upcoming",
+  },
+  {
+    id: "m3",
+    division: "brawl-stars-academy",
+    opponent: "Iron Pulse",
+    tag: "IRP",
+    competition: "Academy League — Week 4",
+    date: "2026-12-09",
+    time: "19:30",
+    status: "upcoming",
+  },
+  {
+    id: "m4",
+    division: "valorant",
+    opponent: "Neon District",
+    tag: "NED",
+    competition: "VRL Open Qualifier",
+    date: "2026-12-11",
+    time: "21:00",
+    status: "upcoming",
+  },
+  {
+    id: "m5",
+    division: "rocket-league",
+    opponent: "Apex Horizon",
+    tag: "APH",
+    competition: "RL Series — Regional 2",
+    date: "2026-12-13",
+    time: "18:30",
+    status: "upcoming",
+  },
+];
+
+export const recentResults: Match[] = [
+  {
+    id: "r1",
+    division: "brawl-stars",
+    opponent: "Cosmic Owls",
+    tag: "COW",
+    competition: "BSC 2026 — Monthly Qualifier",
+    date: "2026-11-28",
+    time: "20:00",
+    status: "win",
+    score: "3 – 1",
+  },
+  {
+    id: "r2",
+    division: "mobile-legends",
+    opponent: "Storm Legion",
+    tag: "STL",
+    competition: "MPL Open — Group B",
+    date: "2026-11-25",
+    time: "21:00",
+    status: "win",
+    score: "2 – 0",
+  },
+  {
+    id: "r3",
+    division: "valorant",
+    opponent: "Crimson Order",
+    tag: "CRD",
+    competition: "VRL Open Qualifier",
+    date: "2026-11-22",
+    time: "21:00",
+    status: "loss",
+    score: "1 – 2",
+  },
+  {
+    id: "r4",
+    division: "clash-royale",
+    opponent: "Frost Giants",
+    tag: "FRG",
+    competition: "CRL Challenge — Stage 2",
+    date: "2026-11-19",
+    time: "20:30",
+    status: "win",
+    score: "3 – 2",
+  },
+  {
+    id: "r5",
+    division: "rocket-league",
+    opponent: "Turbo Kings",
+    tag: "TBK",
+    competition: "RL Series — Regional 1",
+    date: "2026-11-15",
+    time: "18:30",
+    status: "loss",
+    score: "2 – 3",
+  },
 ];
 
 export const divisions: Division[] = [
