@@ -59,6 +59,9 @@ export type Match = {
   time: string;
   status: "upcoming" | "win" | "loss";
   score?: string;
+  format: "BO3" | "BO5";
+  maps?: ("W" | "L")[];
+  streamUrl: string;
 };
 
 export const upcomingMatches: Match[] = [
@@ -71,6 +74,8 @@ export const upcomingMatches: Match[] = [
     date: "2026-12-06",
     time: "20:00",
     status: "upcoming",
+    format: "BO3",
+    streamUrl: "#",
   },
   {
     id: "m2",
@@ -81,19 +86,11 @@ export const upcomingMatches: Match[] = [
     date: "2026-12-07",
     time: "21:00",
     status: "upcoming",
+    format: "BO3",
+    streamUrl: "#",
   },
   {
     id: "m3",
-    division: "emea-academy",
-    opponent: "Iron Pulse",
-    tag: "IRP",
-    competition: "Academy League — Week 4",
-    date: "2026-12-09",
-    time: "19:30",
-    status: "upcoming",
-  },
-  {
-    id: "m4",
     division: "talents",
     opponent: "Neon District",
     tag: "NED",
@@ -101,16 +98,8 @@ export const upcomingMatches: Match[] = [
     date: "2026-12-11",
     time: "21:00",
     status: "upcoming",
-  },
-  {
-    id: "m5",
-    division: "development",
-    opponent: "Apex Horizon",
-    tag: "APH",
-    competition: "Development Series — Regional 2",
-    date: "2026-12-13",
-    time: "18:30",
-    status: "upcoming",
+    format: "BO5",
+    streamUrl: "#",
   },
 ];
 
@@ -125,17 +114,9 @@ export const recentResults: Match[] = [
     time: "20:00",
     status: "win",
     score: "3 – 1",
-  },
-  {
-    id: "r2",
-    division: "hope",
-    opponent: "Storm Legion",
-    tag: "STL",
-    competition: "Hope League — Week 2",
-    date: "2026-11-25",
-    time: "21:00",
-    status: "win",
-    score: "2 – 0",
+    format: "BO5",
+    maps: ["W", "W", "L", "W"],
+    streamUrl: "#",
   },
   {
     id: "r3",
@@ -147,6 +128,9 @@ export const recentResults: Match[] = [
     time: "21:00",
     status: "loss",
     score: "1 – 2",
+    format: "BO3",
+    maps: ["L", "W", "L"],
+    streamUrl: "#",
   },
   {
     id: "r4",
@@ -158,17 +142,9 @@ export const recentResults: Match[] = [
     time: "20:30",
     status: "win",
     score: "3 – 2",
-  },
-  {
-    id: "r5",
-    division: "emea-academy",
-    opponent: "Turbo Kings",
-    tag: "TBK",
-    competition: "Academy League — Week 2",
-    date: "2026-11-15",
-    time: "18:30",
-    status: "loss",
-    score: "2 – 3",
+    format: "BO5",
+    maps: ["W", "L", "W", "L", "W"],
+    streamUrl: "#",
   },
 ];
 
@@ -455,9 +431,8 @@ export const partners = [
 ];
 
 export const marqueeWords = [
-  "Beyond The Stars",
-  "One Team",
-  "One Vision",
-  "Infinite Possibilities",
   "White Nebula",
+  "One Team",
+  "Ready For 2027",
+  "True Level",
 ];

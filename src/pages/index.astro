@@ -31,6 +31,7 @@ const statistics = [
   { value: totalPlayers as number | null, suffix: "", label: "Competitive players" },
   { value: staff.length, suffix: "", label: "Staff members" },
   { value: divisions.length, suffix: "", label: "Active rosters" },
+  { value: 200, suffix: "+", label: "Community" },
   { value: null, suffix: "", label: "Ambitions" },
 ];
 
@@ -57,9 +58,9 @@ const others = products.filter((product) => product !== featured);
       <h1
         class="font-display text-glow mt-6 text-7xl leading-[0.95] font-black tracking-wide text-starlight uppercase sm:text-8xl lg:text-9xl"
       >
-        Beyond the<br />
+        White<br />
         <span class="bg-gradient-to-r from-nebula via-nebula-light to-comet bg-clip-text text-transparent">
-          stars.
+          Nebula.
         </span>
       </h1>
       <p
@@ -111,7 +112,7 @@ const others = products.filter((product) => product !== featured);
   <Marquee />
 
   <!-- ABOUT -->
-  <section id="about" class="scroll-mt-28">
+  <section id="about" data-reveal class="scroll-mt-28">
     <div class="mx-auto max-w-6xl px-6 py-24">
       <div class="grid items-center gap-14 lg:grid-cols-2">
         <div>
@@ -145,7 +146,7 @@ const others = products.filter((product) => product !== featured);
   </section>
 
   <!-- ROSTER — 6 DIVISIONS -->
-  <section id="roster" class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
+  <section id="roster" data-reveal class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
     <div class="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
         step="02 / The players"
@@ -244,7 +245,7 @@ const others = products.filter((product) => product !== featured);
   </section>
 
   <!-- STAFF — 8 MEMBERS -->
-  <section id="staff" class="scroll-mt-28 border-t border-halo">
+  <section id="staff" data-reveal class="scroll-mt-28 border-t border-halo">
     <div class="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
         step="03 / The people behind"
@@ -273,14 +274,14 @@ const others = products.filter((product) => product !== featured);
   </section>
 
   <!-- STATS — COUNT UP -->
-  <section id="stats" class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
+  <section id="stats" data-reveal class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
     <div class="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
         step="04 / Our performance"
         title="The numbers."
         subtitle="Our journey. Our ambition. Our results."
       />
-      <dl class="mt-12 grid grid-cols-2 gap-5 lg:grid-cols-4">
+      <dl class="mt-12 grid grid-cols-2 gap-5 lg:grid-cols-5">
         {
           statistics.map((statistic) => (
             <CountUp value={statistic.value} suffix={statistic.suffix} label={statistic.label} />
@@ -291,37 +292,40 @@ const others = products.filter((product) => product !== featured);
   </section>
 
   <!-- MATCHS -->
-  <section id="matchs" class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
+  <section id="matchs" data-reveal class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
     <div class="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
         step="05 / Matchday"
         title="The schedule."
-        subtitle="Follow every battle. Every result counts. All matches are streamed live."
+        subtitle="Key battles, key results. Click any match to open the full details. All matches are streamed live."
       />
       <div class="mt-12 grid gap-10 lg:grid-cols-2">
-        <div>
+        <div class="space-y-3">
           <h3 class="font-display flex items-center gap-3 text-lg font-bold tracking-[0.2em] text-starlight uppercase">
             <span class="size-2 animate-pulse rounded-full bg-nebula" aria-hidden="true"></span>
             Upcoming matches
           </h3>
-          <div class="mt-6 space-y-3">
-            {upcomingMatches.map((match) => <MatchRow match={match} />)}
-          </div>
+          {upcomingMatches.map((match, index) => (
+            <MatchRow match={match} featured={index === 0} />
+          ))}
         </div>
-        <div>
+        <div class="space-y-3">
           <h3 class="font-display text-lg font-bold tracking-[0.2em] text-dim uppercase">
             Recent results
           </h3>
-          <div class="mt-6 space-y-3">
-            {recentResults.map((match) => <MatchRow match={match} />)}
-          </div>
+          {recentResults.map((match) => (
+            <MatchRow match={match} />
+          ))}
+          <p class="pt-2 text-xs text-faint">
+            Full history and live streams available on our channels.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- SHOP — MISE EN AVANT -->
-  <section id="shop" class="relative scroll-mt-28 overflow-hidden border-t border-halo">
+  <section id="shop" data-reveal class="relative scroll-mt-28 overflow-hidden border-t border-halo">
     <div
       class="pointer-events-none absolute top-[-30%] right-[-10%] size-[28rem] rounded-full bg-nebula/10 blur-[130px]"
       aria-hidden="true"
@@ -399,7 +403,7 @@ const others = products.filter((product) => product !== featured);
   </section>
 
   <!-- SOCIALS — DISCORD / YOUTUBE / TIKTOK -->
-  <section id="socials" class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
+  <section id="socials" data-reveal class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
     <div class="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
         step="07 / Stay connected"
@@ -413,7 +417,7 @@ const others = products.filter((product) => product !== featured);
   </section>
 
   <!-- PARTNERS — MISE EN AVANT -->
-  <section id="partners" class="relative scroll-mt-28 overflow-hidden border-t border-halo">
+  <section id="partners" data-reveal class="relative scroll-mt-28 overflow-hidden border-t border-halo">
     <div
       class="pointer-events-none absolute bottom-[-30%] left-[-10%] size-[26rem] rounded-full bg-quasar/10 blur-[120px]"
       aria-hidden="true"
@@ -465,7 +469,7 @@ const others = products.filter((product) => product !== featured);
   </section>
 
   <!-- CONTACT CTA -->
-  <section id="contact" class="relative scroll-mt-28 overflow-hidden border-t border-halo bg-white/[0.015]">
+  <section id="contact" data-reveal class="relative scroll-mt-28 overflow-hidden border-t border-halo bg-white/[0.015]">
     <div
       class="pointer-events-none absolute bottom-[-40%] left-1/2 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-nebula/10 blur-[120px]"
       aria-hidden="true"
