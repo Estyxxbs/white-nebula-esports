@@ -10,7 +10,7 @@ function mulberry32(seed: number) {
 }
 
 const rand = mulberry32(20261203);
-const stars = Array.from({ length: 110 }, (_, i) => ({
+const stars = Array.from({ length: 150 }, (_, i) => ({
   x: +(rand() * 100).toFixed(2),
   y: +(rand() * 100).toFixed(2),
   size: +(1 + rand() * 2.4).toFixed(2),
@@ -24,6 +24,7 @@ const stars = Array.from({ length: 110 }, (_, i) => ({
   <span class="nebula-blob nb-1"></span>
   <span class="nebula-blob nb-2"></span>
   <span class="nebula-blob nb-3"></span>
+  <span class="nebula-blob nb-4"></span>
 
   {
     stars.map((star) => (
@@ -37,6 +38,8 @@ const stars = Array.from({ length: 110 }, (_, i) => ({
   <span class="shooting-star ss-1"></span>
   <span class="shooting-star ss-2"></span>
   <span class="shooting-star ss-3"></span>
+  <span class="shooting-star ss-4"></span>
+  <span class="shooting-star ss-5"></span>
 </div>
 
 <style>
@@ -103,6 +106,15 @@ const stars = Array.from({ length: 110 }, (_, i) => ({
     animation: blob-c 68s ease-in-out infinite alternate;
   }
 
+  .nb-4 {
+    top: 8%;
+    right: 18%;
+    width: 22rem;
+    height: 22rem;
+    background: radial-gradient(circle, #2a4a8f, transparent 70%);
+    animation: blob-b 62s ease-in-out infinite alternate-reverse;
+  }
+
   .shooting-star {
     position: absolute;
     top: 12%;
@@ -129,6 +141,20 @@ const stars = Array.from({ length: 110 }, (_, i) => ({
     animation-delay: 17s;
     animation-duration: 15s;
     width: 180px;
+  }
+
+  .ss-4 {
+    top: 26%;
+    animation-delay: 24s;
+    animation-duration: 12s;
+    width: 120px;
+  }
+
+  .ss-5 {
+    top: 78%;
+    animation-delay: 31s;
+    animation-duration: 14s;
+    width: 160px;
   }
 
   @keyframes twinkle {
