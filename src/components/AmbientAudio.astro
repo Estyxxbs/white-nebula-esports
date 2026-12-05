@@ -1,0 +1,178 @@
+---
+const MUSIC_TRACK = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
+---
+
+<button
+  type="button"
+  id="audio-toggle"
+  class="grid size-10 shrink-0 place-items-center rounded-xl border border-halo bg-white/5 text-dim transition hover:border-nebula/40 hover:text-nebula-light"
+  aria-pressed="false"
+  aria-label="Play ambient music"
+  title="Nebula ambience"
+  data-track={MUSIC_TRACK}
+>
+  <svg class="icon-off size-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 18V6l10.5-2v12M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm10.5 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path>
+  </svg>
+  <svg class="icon-on size-4.5 hidden text-nebula" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M9 18V6l10.5-2v12M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path>
+  </svg>
+</button>
+
+<script>
+  const btn = document.getElementById("audio-toggle");
+  if (btn) {
+    const iconOn = btn.querySelector(".icon-on");
+    const iconOff = btn.querySelector(".icon-off");
+    const trackUrl = btn.dataset.track ?? "";
+    let playing = false;
+    let audioEl: HTMLAudioElement | null = null;
+    let fader: number | undefined;
+
+    let ctx: AudioContext | null = null;
+    let master: GainNode | null = null;
+    let sequencer: number | undefined;
+    let sparkle: number | undefined;
+    let chordIndex = 0;
+
+    const CHORDS = [
+      [110, 164.81, 220, 261.63],
+      [87.31, 130.81, 174.61, 220],
+      [130.81, 196, 261.63, 329.63],
+      [98, 146.83, 196, 246.94],
+    ];
+    const SPARKLES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+
+    function fadeVolume(target: number, step: number, done?: () => void) {
+      window.clearInterval(fader);
+      if (!audioEl) return;
+      fader = window.setInterval(() => {
+        if (!audioEl) {
+          window.clearInterval(fader);
+          return;
+        }
+        const diff = target - audioEl.volume;
+        if (Math.abs(diff) <= 0.04) {
+          audioEl.volume = target;
+          window.clearInterval(fader);
+          done?.();
+          return;
+        }
+        audioEl.volume = Math.min(1, Math.max(0, audioEl.volume + step));
+      }, 60);
+    }
+
+    function playChord(freqs: number[]) {
+      if (!ctx || !master) return;
+      const now = ctx.currentTime;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(420, now);
+      filter.frequency.linearRampToValueAtTime(900, now + 5);
+      filter.frequency.linearRampToValueAtTime(420, now + 11);
+      filter.connect(master);
+
+      freqs.forEach((freq, i) => {
+        for (const detune of [-4, 4]) {
+          const osc = ctx!.createOscillator();
+          const gain = ctx!.createGain();
+          osc.type = i === 0 ? "sine" : "triangle";
+          osc.frequency.value = freq;
+          osc.detune.value = detune;
+          gain.gain.setValueAtTime(0, now);
+          gain.gain.linearRampToValueAtTime(0.05 / (i + 1), now + 3.5);
+          gain.gain.linearRampToValueAtTime(0.0001, now + 11.5);
+          osc.connect(gain).connect(filter);
+          osc.start(now);
+          osc.stop(now + 12);
+        }
+      });
+    }
+
+    function playSparkle() {
+      if (!ctx || !master) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const panner = ctx.createStereoPanner();
+      osc.type = "sine";
+      osc.frequency.value = SPARKLES[Math.floor(Math.random() * SPARKLES.length)];
+      panner.pan.value = Math.random() * 1.6 - 0.8;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+      osc.connect(gain).connect(panner).connect(master);
+      osc.start(now);
+      osc.stop(now + 2.3);
+    }
+
+    function startFallback() {
+      window.clearInterval(fader);
+      audioEl?.pause();
+      audioEl = null;
+      if (!playing) return;
+      ctx = new AudioContext();
+      master = ctx.createGain();
+      master.gain.value = 0;
+      master.connect(ctx.destination);
+      master.gain.linearRampToValueAtTime(0.9, ctx.currentTime + 2);
+
+      playChord(CHORDS[chordIndex]);
+      sequencer = window.setInterval(() => {
+        chordIndex = (chordIndex + 1) % CHORDS.length;
+        playChord(CHORDS[chordIndex]);
+      }, 11000);
+      sparkle = window.setInterval(() => {
+        if (Math.random() > 0.25) playSparkle();
+      }, 2400);
+    }
+
+    function start() {
+      audioEl = new Audio(trackUrl);
+      audioEl.loop = true;
+      audioEl.volume = 0;
+      audioEl.addEventListener("error", () => {
+        if (playing) startFallback();
+      });
+      audioEl
+        .play()
+        .then(() => fadeVolume(0.32, 0.03))
+        .catch(() => {
+          if (playing) startFallback();
+        });
+    }
+
+    function stop() {
+      window.clearInterval(fader);
+      window.clearInterval(sequencer);
+      window.clearInterval(sparkle);
+      if (audioEl) {
+        const el = audioEl;
+        fadeVolume(0, -0.04, () => {
+          el.pause();
+          el.removeAttribute("src");
+          el.load();
+        });
+        audioEl = null;
+      }
+      if (ctx && master) {
+        master.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.8);
+        const closing = ctx;
+        window.setTimeout(() => closing.close(), 900);
+        ctx = null;
+        master = null;
+      }
+    }
+
+    btn.addEventListener("click", () => {
+      playing = !playing;
+      btn.setAttribute("aria-pressed", String(playing));
+      btn.setAttribute("aria-label", playing ? "Pause ambient music" : "Play ambient music");
+      iconOn?.classList.toggle("hidden", !playing);
+      iconOff?.classList.toggle("hidden", playing);
+      btn.classList.toggle("text-nebula", playing);
+      if (playing) start();
+      else stop();
+    });
+  }
+</script>

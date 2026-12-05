@@ -1,0 +1,136 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import PersonCard from "../../components/PersonCard.astro";
+import MatchRow from "../../components/MatchRow.astro";
+import { divisions, upcomingMatches, recentResults } from "../../data/team";
+
+export function getStaticPaths() {
+  return divisions.map((division) => ({
+    params: { id: division.id },
+    props: { division },
+  }));
+}
+
+const { division } = Astro.props;
+const divisionMatches = [...upcomingMatches, ...recentResults].filter(
+  (match) => match.division === division.id,
+);
+---
+
+<BaseLayout
+  title={`${division.name} — White Nebula Esports`}
+  description={`${division.name} — the ${division.players.length} players representing White Nebula. Beyond The Stars.`}
+>
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div
+      class="pointer-events-none absolute top-[-30%] left-1/2 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-[#3d528f]/20 blur-[130px]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="relative mx-auto max-w-6xl px-6 pt-40 pb-16">
+      <a
+        href={`${import.meta.env.BASE_URL}#roster`}
+        class="font-display inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-dim uppercase transition-colors hover:text-nebula-light"
+      >
+        <svg class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6-6-6 6-6"></path>
+        </svg>
+        All rosters
+      </a>
+
+      <p class="eyebrow mt-8">Division</p>
+      <h1
+        class="font-display text-glow mt-4 text-6xl font-black tracking-wide text-starlight uppercase sm:text-7xl"
+      >
+        {division.name}
+      </h1>
+      <p class="mt-4 max-w-xl text-sm leading-relaxed text-dim">
+        {
+          division.players.length > 0
+            ? `${division.players.length} players competing under the White Nebula flag.`
+            : "The line-up for this division will be announced soon. Stay tuned."
+        }
+      </p>
+    </div>
+  </section>
+
+  <!-- PLAYERS -->
+  <section class="border-t border-halo bg-white/[0.015]">
+    <div class="mx-auto max-w-6xl px-6 py-20">
+      <SectionHeading
+        step="The players"
+        title="The roster."
+        subtitle="Click a player to open their full profile."
+      />
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        {
+          division.players.length === 0 ? (
+            <div class="glass grid place-items-center rounded-2xl p-12 text-center sm:col-span-2 lg:col-span-3 xl:col-span-5">
+              <div>
+                <span class="font-display grid size-12 place-items-center rounded-full border border-nebula/40 text-nebula mx-auto" aria-hidden="true">
+                  <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" d="M12 5v14m-7-7h14"></path>
+                  </svg>
+                </span>
+                <p class="font-display mt-4 text-sm font-bold tracking-[0.25em] text-starlight uppercase">
+                  Roster announcement coming soon
+                </p>
+                <p class="mt-2 text-xs text-dim">
+                  The {division.name} line-up will be revealed here. Stay tuned.
+                </p>
+              </div>
+            </div>
+          ) : (
+            division.players.map((player, index) => (
+              <PersonCard person={{ ...player }} index={index} kind="player" />
+            ))
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    divisionMatches.length > 0 && (
+      <section class="border-t border-halo">
+        <div class="mx-auto max-w-6xl px-6 py-20">
+          <SectionHeading
+            step="Matchday"
+            title="This division's schedule."
+            subtitle="Upcoming matches and recent results for this roster."
+          />
+          <div class="mt-10 space-y-3">
+            {divisionMatches.map((match) => (
+              <MatchRow match={match} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- CTA -->
+  <section class="relative overflow-hidden border-t border-halo bg-white/[0.015]">
+    <div
+      class="pointer-events-none absolute bottom-[-40%] left-1/2 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-nebula/10 blur-[110px]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="relative mx-auto max-w-6xl px-6 py-20 text-center">
+      <h2 class="font-display text-3xl font-black tracking-wide text-starlight uppercase sm:text-4xl">
+        Think you belong <span class="text-nebula">here?</span>
+      </h2>
+      <p class="mx-auto mt-4 max-w-md text-sm leading-relaxed text-dim">
+        Tryouts for this division open regularly. Show us what you've got.
+      </p>
+      <a
+        href={`${import.meta.env.BASE_URL}#contact`}
+        class="nebula-glow font-display mt-8 inline-block rounded-xl bg-nebula px-8 py-3.5 text-sm font-bold tracking-[0.25em] text-void uppercase transition hover:brightness-110"
+      >
+        Apply for tryouts
+      </a>
+    </div>
+  </section>
+</BaseLayout>
