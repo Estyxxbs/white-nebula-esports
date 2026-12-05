@@ -14,6 +14,8 @@ import {
   staff,
   values,
   president,
+  vicePresident,
+  foundationDate,
   upcomingMatches,
   recentResults,
   products,
@@ -35,6 +37,11 @@ const statistics = [
   { value: 200, suffix: "+", label: "Community" },
   { value: null, suffix: "", label: "Ambitions" },
 ];
+
+const daysAlive = Math.max(
+  0,
+  Math.floor((Date.now() - new Date(`${foundationDate}T00:00:00`).getTime()) / 86_400_000),
+);
 
 const featured = products.find((product) => product.featured) ?? products[0];
 const others = products.filter((product) => product !== featured);
@@ -163,11 +170,47 @@ const others = products.filter((product) => product !== featured);
     <div class="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
         step="02 / Leadership"
-        title="The president."
-        subtitle="The vision and the person behind White Nebula Esports. Click the card to read his story."
+        title="The leadership."
+        subtitle="The people and the numbers behind White Nebula Esports. Click a card to read the story."
       />
-      <div class="mx-auto mt-12 max-w-sm">
+      <div class="mt-12 grid items-center gap-6 lg:grid-cols-[1fr_minmax(16rem,20rem)_1fr]">
+        <dl class="grid grid-cols-2 gap-4">
+          <div class="glass glass-hover p-6 text-center">
+            <dd class="font-display text-3xl font-black text-nebula-light">
+              14,73<span class="text-nebula">&nbsp;€</span>
+            </dd>
+            <dt class="mt-1 text-[10px] font-semibold tracking-[0.25em] text-faint uppercase">
+              Earnings
+            </dt>
+          </div>
+          <div class="glass glass-hover p-6 text-center">
+            <dd class="font-display text-3xl font-black text-nebula-light">
+              <span data-days-since={foundationDate}>{daysAlive}</span>
+              <span class="text-nebula">&nbsp;days</span>
+            </dd>
+            <dt class="mt-1 text-[10px] font-semibold tracking-[0.25em] text-faint uppercase">
+              WNA has been alive since
+            </dt>
+          </div>
+          <div class="glass glass-hover p-6 text-center">
+            <dd class="font-display text-2xl font-black text-starlight">
+              MQ Final <span class="text-nebula">2027</span>
+            </dd>
+            <dt class="mt-1 text-[10px] font-semibold tracking-[0.25em] text-faint uppercase">
+              CEO objective
+            </dt>
+          </div>
+          <div class="glass glass-hover p-6 text-center">
+            <dd class="font-display text-3xl font-black text-nebula-light">1</dd>
+            <dt class="mt-1 text-[10px] font-semibold tracking-[0.25em] text-faint uppercase">
+              Roster of Pro Players
+            </dt>
+          </div>
+        </dl>
         <PersonCard person={{ ...president }} index={0} kind="leadership" />
+        <div class="mx-auto w-full max-w-[15rem]">
+          <PersonCard person={{ ...vicePresident }} index={1} kind="leadership" />
+        </div>
       </div>
     </div>
   </section>
@@ -200,9 +243,6 @@ const others = products.filter((product) => product !== featured);
                 ]}
               >
                 {division.name}
-                <span class:list={["ml-2 opacity-70", index === 0 ? "" : "text-nebula"]}>
-                  {division.subtitle}
-                </span>
               </button>
             ))
           }
@@ -262,7 +302,7 @@ const others = products.filter((product) => product !== featured);
                   linkIndex !== 0 && "hidden",
                 ]}
               >
-                {division.name} — {division.subtitle} →
+                {division.name} →
               </a>
             ))
           }
@@ -529,6 +569,12 @@ const others = products.filter((product) => product !== featured);
   <CountUpScript />
 
   <script>
+    document.querySelectorAll<HTMLElement>("[data-days-since]").forEach((node) => {
+      const start = new Date(`${node.dataset.daysSince}T00:00:00`).getTime();
+      if (Number.isNaN(start)) return;
+      node.textContent = String(Math.max(0, Math.floor((Date.now() - start) / 86_400_000)));
+    });
+
     const tabs = document.querySelectorAll<HTMLButtonElement>("[data-tab]");
     const panels = document.querySelectorAll<HTMLElement>("[data-panel]");
 

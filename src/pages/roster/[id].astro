@@ -19,8 +19,8 @@ const divisionMatches = [...upcomingMatches, ...recentResults].filter(
 ---
 
 <BaseLayout
-  title={`${division.name} — ${division.subtitle}`}
-  description={`${division.name} (${division.subtitle}) — the ${division.players.length} players representing White Nebula. Beyond The Stars.`}
+  title={`${division.name} — White Nebula Esports`}
+  description={`${division.name} — the ${division.players.length} players representing White Nebula. Beyond The Stars.`}
 >
   <!-- HERO -->
   <section class="relative overflow-hidden">
@@ -46,9 +46,6 @@ const divisionMatches = [...upcomingMatches, ...recentResults].filter(
       >
         {division.name}
       </h1>
-      <p class="font-display mt-3 text-sm font-semibold tracking-[0.3em] text-nebula uppercase">
-        {division.subtitle}
-      </p>
       <p class="mt-4 max-w-xl text-sm leading-relaxed text-dim">
         {
           division.players.length > 0

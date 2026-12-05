@@ -17,7 +17,6 @@ export type StaffMember = {
 export type Division = {
   id: string;
   name: string;
-  subtitle: string;
   players: Player[];
 };
 
@@ -152,7 +151,6 @@ export const divisions: Division[] = [
   {
     id: "emea",
     name: "EMEA Roster",
-    subtitle: "Main roster",
     players: [
       {
         pseudo: "Marcito",
@@ -177,7 +175,6 @@ export const divisions: Division[] = [
   {
     id: "emea-academy",
     name: "EMEA Academy",
-    subtitle: "Academy roster",
     players: [
       {
         pseudo: "ZEPH",
@@ -214,7 +211,6 @@ export const divisions: Division[] = [
   {
     id: "talents",
     name: "Talents Roster",
-    subtitle: "Talent pathway",
     players: [
       {
         pseudo: "Sey",
@@ -239,7 +235,6 @@ export const divisions: Division[] = [
   {
     id: "hope",
     name: "Hope Roster",
-    subtitle: "Hope squad",
     players: [
       {
         pseudo: "Track",
@@ -270,7 +265,6 @@ export const divisions: Division[] = [
   {
     id: "development",
     name: "Development Roster",
-    subtitle: "Development squad",
     players: [
       {
         pseudo: "Estyxx",
@@ -299,9 +293,13 @@ export const divisions: Division[] = [
     ],
   },
   {
+    id: "future",
+    name: "Future Roster",
+    players: [],
+  },
+  {
     id: "academic",
     name: "Academic Roster",
-    subtitle: "Coming soon",
     players: [],
   },
 ];
@@ -367,12 +365,22 @@ export const staff: StaffMember[] = [
 
 export const values = ["Passion", "Ambition", "Community"];
 
+export const foundationDate = "2026-09-30";
+
 export const president = {
   pseudo: "PRESIDENT",
   name: "Founder & Owner",
   role: "President & CEO",
   photo: "/avatars/president-01.svg",
   bio: "Founder and president of White Nebula Esports. His vision: develop raw talent, push performance to the highest level and build a strong, united community. Full biography coming soon.",
+};
+
+export const vicePresident = {
+  pseudo: "VICE-PRESIDENT",
+  name: "Co-Founder",
+  role: "Vice-President",
+  photo: "/avatars/vice-president-01.svg",
+  bio: "Right hand of the president, driving daily operations and supporting every roster. Full biography coming soon.",
 };
 
 export const products: Product[] = [
