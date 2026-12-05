@@ -12,7 +12,7 @@ export type PersonCardData = {
 interface Props {
   person: PersonCardData;
   index: number;
-  kind: "player" | "staff";
+  kind: "player" | "staff" | "leadership";
 }
 
 const { person, index, kind } = Astro.props;
@@ -86,7 +86,7 @@ const photo = `${import.meta.env.BASE_URL}${person.photo.replace(/^\//, "")}`;
       class="h-40 w-full rounded-2xl border border-halo object-cover"
       loading="lazy"
     />
-    <p class="eyebrow mt-5">{kind === "player" ? "Player" : "Staff"}</p>
+    <p class="eyebrow mt-5">{kind === "player" ? "Player" : kind === "leadership" ? "Leadership" : "Staff"}</p>
     <h3 class="font-display mt-2 text-3xl font-bold tracking-wide text-starlight uppercase">
       {person.pseudo}
     </h3>

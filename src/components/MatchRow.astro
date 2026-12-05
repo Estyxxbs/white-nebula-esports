@@ -259,7 +259,7 @@ const modalId = `match-modal-${match.id}`;
       </a>
       {divisionSlug && (
         <a
-          href={`/roster/${divisionSlug}`}
+          href={`${import.meta.env.BASE_URL}roster/${divisionSlug}`}
           class="font-display flex-1 rounded-xl border border-halo bg-white/5 px-5 py-3 text-center text-xs font-bold tracking-[0.2em] text-silver uppercase transition hover:border-nebula/40 hover:text-nebula-light"
         >
           See the roster

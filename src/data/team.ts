@@ -35,18 +35,18 @@ export const team = {
   tagline: "Beyond The Stars",
   slogan: "One team. One vision. Infinite possibilities.",
   description:
-    "WHITE NEBULA — Official website of the White Nebula esports organization. Beyond The Stars. Rosters, staff, stats, shop, socials and partners.",
+    "White Nebula Esport is a competitive organization dedicated to talent development, performance, and building a strong and united community. Welcome to White Nebula Esports official website.",
   email: "contact@whitenebula.gg",
 };
 
 export const nav = [
-  { href: "/#home", label: "Home" },
-  { href: "/#roster", label: "Roster" },
-  { href: "/#matchs", label: "Matchs" },
-  { href: "/#staff", label: "Staff" },
-  { href: "/#shop", label: "Shop" },
-  { href: "/#socials", label: "Socials" },
-  { href: "/#contact", label: "Contact" },
+  { href: "#home", label: "Home" },
+  { href: "#roster", label: "Roster" },
+  { href: "#matchs", label: "Matchs" },
+  { href: "#staff", label: "Staff" },
+  { href: "#shop", label: "Shop" },
+  { href: "#socials", label: "Socials" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export type Match = {
@@ -366,6 +366,14 @@ export const staff: StaffMember[] = [
 ];
 
 export const values = ["Passion", "Ambition", "Community"];
+
+export const president = {
+  pseudo: "PRESIDENT",
+  name: "Founder & Owner",
+  role: "President & CEO",
+  photo: "/avatars/president-01.svg",
+  bio: "Founder and president of White Nebula Esports. His vision: develop raw talent, push performance to the highest level and build a strong, united community. Full biography coming soon.",
+};
 
 export const products: Product[] = [
   {

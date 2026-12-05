@@ -13,6 +13,7 @@ import {
   divisions,
   staff,
   values,
+  president,
   upcomingMatches,
   recentResults,
   products,
@@ -52,6 +53,13 @@ const others = products.filter((product) => product !== featured);
       aria-hidden="true"
     >
     </div>
+    <img
+      src={`${import.meta.env.BASE_URL}logo.svg`}
+      alt=""
+      aria-hidden="true"
+      class="animate-drift pointer-events-none absolute top-1/2 left-1/2 w-[36rem] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-[0.08] sm:w-[44rem]"
+      loading="eager"
+    />
 
     <div class="relative z-10 mx-auto w-full max-w-6xl px-6 pt-36 pb-24 text-center">
       <p class="eyebrow !text-nebula-light/80">Professional esports organization</p>
@@ -60,7 +68,7 @@ const others = products.filter((product) => product !== featured);
       >
         White<br />
         <span class="bg-gradient-to-r from-nebula via-nebula-light to-comet bg-clip-text text-transparent">
-          Nebula.
+          Nebula
         </span>
       </h1>
       <p
@@ -124,12 +132,17 @@ const others = products.filter((product) => product !== featured);
         </div>
         <div>
           <p class="text-sm leading-relaxed text-silver">
-            White Nebula is an esports organization driven by passion, ambition and competition.
-            Our goal is to create a strong community, develop talented players and compete at the
-            highest level.
+            White Nebula Esport is a competitive organization dedicated to talent development,
+            performance, and building a strong and united community.
           </p>
-          <p class="font-display mt-6 text-lg font-semibold tracking-[0.2em] text-dim uppercase">
-            One team. One vision. Infinite possibilities.
+          <p class="mt-4 text-sm leading-relaxed text-silver">
+            Through our teams, projects, and commitment, we are building an organization focused
+            on the future of esports.
+          </p>
+          <p
+            class="font-display mt-6 text-lg font-semibold tracking-[0.2em] text-nebula-light uppercase"
+          >
+            Welcome to White Nebula Esports official website.
           </p>
           <ul class="mt-8 flex flex-wrap gap-3">
             {
@@ -145,11 +158,25 @@ const others = products.filter((product) => product !== featured);
     </div>
   </section>
 
+  <!-- LEADERSHIP -->
+  <section id="leadership" data-reveal class="scroll-mt-28 border-t border-halo">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeading
+        step="02 / Leadership"
+        title="The president."
+        subtitle="The vision and the person behind White Nebula Esports. Click the card to read his story."
+      />
+      <div class="mx-auto mt-12 max-w-sm">
+        <PersonCard person={{ ...president }} index={0} kind="leadership" />
+      </div>
+    </div>
+  </section>
+
   <!-- ROSTER — 6 DIVISIONS -->
   <section id="roster" data-reveal class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
     <div class="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
-        step="02 / The players"
+        step="03 / The players"
         title="Our rosters."
         subtitle={`${divisions.length} rosters, ${totalPlayers} players. Meet the competitors representing White Nebula.`}
       />
@@ -227,7 +254,7 @@ const others = products.filter((product) => product !== featured);
           {
             divisions.map((division, linkIndex) => (
               <a
-                href={`/roster/${division.id}`}
+                href={`${import.meta.env.BASE_URL}roster/${division.id}`}
                 data-division-link={division.id}
                 class:list={[
                   "font-display rounded-lg px-4 py-2 text-[11px] font-bold tracking-[0.2em] uppercase transition",
@@ -248,7 +275,7 @@ const others = products.filter((product) => product !== featured);
   <section id="staff" data-reveal class="scroll-mt-28 border-t border-halo">
     <div class="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
-        step="03 / The people behind"
+        step="04 / The people behind"
         title="Our staff."
         subtitle="Eight people working behind the scenes to keep the Nebula moving forward."
       />
@@ -277,7 +304,7 @@ const others = products.filter((product) => product !== featured);
   <section id="stats" data-reveal class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
     <div class="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
-        step="04 / Our performance"
+        step="05 / Our performance"
         title="The numbers."
         subtitle="Our journey. Our ambition. Our results."
       />
@@ -295,7 +322,7 @@ const others = products.filter((product) => product !== featured);
   <section id="matchs" data-reveal class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
     <div class="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
-        step="05 / Matchday"
+        step="06 / Matchday"
         title="The schedule."
         subtitle="Key battles, key results. Click any match to open the full details. All matches are streamed live."
       />
@@ -334,7 +361,7 @@ const others = products.filter((product) => product !== featured);
     <div class="relative mx-auto max-w-6xl px-6 py-24">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <SectionHeading
-          step="06 / Official merchandise"
+          step="07 / Official merchandise"
           title="The shop."
           subtitle="Represent the Nebula. Wear the ambition."
         />
@@ -406,7 +433,7 @@ const others = products.filter((product) => product !== featured);
   <section id="socials" data-reveal class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
     <div class="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
-        step="07 / Stay connected"
+        step="08 / Stay connected"
         title="Our socials."
         subtitle="Follow our journey across the galaxy."
       />
@@ -425,7 +452,7 @@ const others = products.filter((product) => product !== featured);
     </div>
     <div class="relative mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
-        step="08 / Our allies"
+        step="09 / Our allies"
         title="Our partners."
         subtitle="Together, we go beyond the stars."
       />
@@ -476,7 +503,7 @@ const others = products.filter((product) => product !== featured);
     >
     </div>
     <div class="relative mx-auto max-w-6xl px-6 py-28 text-center">
-      <p class="eyebrow">09 / Join the universe</p>
+      <p class="eyebrow">10 / Join the universe</p>
       <h2
         class="font-display text-glow mt-4 text-5xl font-black tracking-wide text-starlight uppercase sm:text-6xl"
       >
