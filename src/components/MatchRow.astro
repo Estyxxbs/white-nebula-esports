@@ -28,6 +28,7 @@ const divisionName =
   divisions.find((division) => division.id === match.division)?.name ?? match.division;
 const divisionSlug = divisions.find((division) => division.id === match.division)?.id;
 const modalId = `match-modal-${match.id}`;
+const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
 ---
 
 {
@@ -54,7 +55,13 @@ const modalId = `match-modal-${match.id}`;
       <div class="mt-6 flex items-center justify-between gap-4">
         <div class="min-w-0">
           <p class="font-display text-3xl font-black tracking-wide text-starlight uppercase sm:text-4xl">
-            WN <span class="text-faint">vs</span> {match.opponent}
+            <img
+              src={teamLogo}
+              alt="WNA"
+              class="mr-1 inline-block size-8 -translate-y-0.5"
+              loading="lazy"
+            />
+            <span class="text-faint">vs</span> {match.opponent}
           </p>
           <p class="mt-2 truncate text-xs text-dim">
             {divisionName} · {match.competition}
@@ -118,7 +125,12 @@ const modalId = `match-modal-${match.id}`;
       </span>
       <div class="min-w-0 flex-1">
         <p class="truncate text-sm font-semibold text-starlight">
-          <span class="text-nebula-light">WN</span>
+          <img
+            src={teamLogo}
+            alt="WNA"
+            class="mr-1 inline-block size-5 -translate-y-px"
+            loading="lazy"
+          />
           <span class="text-faint">vs</span>
           {match.opponent}
         </p>
@@ -160,7 +172,13 @@ const modalId = `match-modal-${match.id}`;
 
     <p class="eyebrow">{divisionName}</p>
     <h3 class="font-display mt-2 text-3xl font-black tracking-wide text-starlight uppercase">
-      WN <span class="text-faint">vs</span> {match.opponent}
+      <img
+        src={teamLogo}
+        alt="WNA"
+        class="mr-1 inline-block size-8 -translate-y-0.5"
+        loading="lazy"
+      />
+      <span class="text-faint">vs</span> {match.opponent}
     </h3>
     <p class="mt-1 text-xs text-dim">{match.competition}</p>
 

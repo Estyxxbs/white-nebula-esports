@@ -10,11 +10,12 @@ import AmbientAudio from "./AmbientAudio.astro";
     <div class="glass flex h-16 items-center justify-between rounded-2xl px-5 backdrop-blur-xl">
       <a href={`${import.meta.env.BASE_URL}#home`} class="flex items-center gap-3">
         <span class="grid size-9 place-items-center rounded-xl border border-halo bg-white/5">
-          <svg class="size-4 text-nebula" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M12 2c.9 4.6 4.5 8.2 9 9-4.5.8-8.1 4.4-9 9-.9-4.6-4.5-8.2-9-9 4.5-.8 8.1-4.4 9-9Z"
-            ></path>
-          </svg>
+          <img
+            src={`${import.meta.env.BASE_URL}logo-wna.png`}
+            alt=""
+            class="size-7"
+            loading="eager"
+          />
         </span>
         <span class="font-display text-base font-bold tracking-[0.28em] text-starlight">
           {team.name}
