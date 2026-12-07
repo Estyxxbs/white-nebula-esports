@@ -63,6 +63,27 @@ export type Match = {
   streamUrl: string;
 };
 
+/* ═══════════════════════════════════════════════════════════════════
+   ⚔️  MATCHS — MODIFIE LES PROCHAINS MATCHS MANUELLEMENT ICI
+   ─────────────────────────────────────────────────────────────────
+   • date        : "AAAA-MM-JJ"   (ex : "2027-01-09")
+   • time        : "HH:MM"        (heure de début, CET)
+   • opponent    : nom de l'adversaire
+   • tag         : 2-3 lettres de la pastille (ex : "QW")
+   • competition : nom du tournoi ou de la journée
+   • division    : "emea" · "emea-academy" · "talents" · "hope" ·
+                   "development" · "future" · "academic"
+   • format      : "BO3" ou "BO5"
+   ─────────────────────────────────────────────────────────────────
+   RÉSULTATS (recentResults) :
+   • status : "win" (victoire) ou "loss" (défaite)
+   • score  : "3 – 1"
+   • maps   : ["W", "W", "L", "W"]  (W = carte gagnée, L = perdue)
+   ─────────────────────────────────────────────────────────────────
+   NOTE : quand la date d'un match est passée, le compte à rebours
+   affiche automatiquement "Match started" au lieu de rester à zéro.
+   ═══════════════════════════════════════════════════════════════════ */
+
 export const upcomingMatches: Match[] = [
   {
     id: "m1",
@@ -70,7 +91,7 @@ export const upcomingMatches: Match[] = [
     opponent: "Quantum Wolves",
     tag: "QW",
     competition: "BSC 2026 — Monthly Qualifier",
-    date: "2026-12-06",
+    date: "2027-01-09",
     time: "20:00",
     status: "upcoming",
     format: "BO3",
@@ -82,7 +103,7 @@ export const upcomingMatches: Match[] = [
     opponent: "Solar Flare",
     tag: "SLF",
     competition: "Hope League — Week 3",
-    date: "2026-12-07",
+    date: "2027-01-10",
     time: "21:00",
     status: "upcoming",
     format: "BO3",
@@ -94,7 +115,7 @@ export const upcomingMatches: Match[] = [
     opponent: "Neon District",
     tag: "NED",
     competition: "Talents Cup — Semifinal",
-    date: "2026-12-11",
+    date: "2027-01-16",
     time: "21:00",
     status: "upcoming",
     format: "BO5",
