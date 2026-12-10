@@ -1,0 +1,21 @@
+---
+interface Props {
+  step: string;
+  title: string;
+  subtitle?: string;
+}
+
+const { step, title, subtitle } = Astro.props;
+---
+
+<div class="max-w-2xl">
+  <p class="eyebrow">{step}</p>
+  <h2
+    class="font-display mt-3 text-4xl font-bold tracking-wide text-starlight uppercase sm:text-5xl"
+  >
+    {title}
+  </h2>
+  {
+    subtitle && <p class="mt-4 max-w-xl text-sm leading-relaxed text-dim">{subtitle}</p>
+  }
+</div>

@@ -1,0 +1,352 @@
+---
+import type { Match } from "../data/team";
+import { divisions } from "../data/team";
+
+interface Props {
+  match: Match;
+  featured?: boolean;
+}
+
+const { match, featured = false } = Astro.props;
+
+const date = new Date(`${match.date}T${match.time}:00`);
+const dateLabel = date.toLocaleDateString("en-GB", {
+  weekday: "short",
+  day: "2-digit",
+  month: "short",
+});
+const isoDate = `${match.date}T${match.time}:00`;
+
+const isUpcoming = match.status === "upcoming";
+const statusLabel = isUpcoming ? "Upcoming" : match.status === "win" ? "Victory" : "Defeat";
+const statusStyle = isUpcoming
+  ? "border-nebula/40 bg-nebula/10 text-nebula-light"
+  : match.status === "win"
+    ? "border-emerald-400/40 bg-emerald-400/10 text-emerald-300"
+    : "border-red-400/40 bg-red-400/10 text-red-300";
+const divisionName =
+  divisions.find((division) => division.id === match.division)?.name ?? match.division;
+const divisionSlug = divisions.find((division) => division.id === match.division)?.id;
+const modalId = `match-modal-${match.id}`;
+const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
+---
+
+{
+  featured ? (
+    <button
+      type="button"
+      class="glass nebula-glow group relative block w-full overflow-hidden p-6 text-left transition hover:border-nebula/40 sm:p-8"
+      data-modal-target={modalId}
+      aria-haspopup="dialog"
+    >
+      <span
+        class="pointer-events-none absolute -top-20 -right-20 size-48 rounded-full bg-nebula/15 blur-3xl"
+        aria-hidden="true"
+      />
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span class="font-display inline-flex items-center gap-2 rounded-lg bg-nebula px-3 py-1.5 text-[11px] font-bold tracking-[0.25em] text-void uppercase">
+          <span class="size-1.5 animate-pulse rounded-full bg-void" aria-hidden="true" />
+          Next match
+        </span>
+        <span class="font-display rounded-lg border border-halo bg-white/5 px-3 py-1.5 text-[10px] font-bold tracking-[0.2em] text-silver uppercase">
+          {match.format}
+        </span>
+      </div>
+      <div class="mt-6 flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <p class="font-display text-3xl font-black tracking-wide text-starlight uppercase sm:text-4xl">
+            <img
+              src={teamLogo}
+              alt="WNA"
+              class="mr-1 inline-block size-8 -translate-y-0.5"
+              loading="lazy"
+            />
+            White Nebula <span class="text-faint">vs</span> {match.opponent}
+          </p>
+          <p class="mt-2 truncate text-xs text-dim">
+            {divisionName} · {match.competition}
+          </p>
+        </div>
+        <span
+          class="font-display grid size-16 shrink-0 place-items-center rounded-2xl border border-halo bg-white/5 text-sm font-black tracking-widest text-nebula-light"
+          aria-hidden="true"
+        >
+          {match.tag}
+        </span>
+      </div>
+      <div class="mt-6">
+        <div
+          class="grid grid-cols-4 gap-2"
+          data-countdown={isoDate}
+          aria-label="Countdown to match start"
+        >
+        {[
+          ["Days", "days"],
+          ["Hours", "hours"],
+          ["Min", "minutes"],
+          ["Sec", "seconds"],
+        ].map(([label, unit]) => (
+          <div class="rounded-xl border border-halo bg-white/[0.03] px-2 py-3 text-center">
+            <span
+              class="font-display block text-2xl font-black text-nebula-light tabular-nums"
+              data-countdown-unit={unit}
+            >
+              --
+            </span>
+            <span class="mt-0.5 block text-[9px] font-semibold tracking-[0.25em] text-faint uppercase">
+              {label}
+            </span>
+          </div>
+        ))}
+        </div>
+        <div
+          class="hidden items-center justify-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-400/10 px-4 py-3.5"
+          data-live-badge
+        >
+          <span class="size-2 animate-pulse rounded-full bg-emerald-400" aria-hidden="true"></span>
+          <span class="font-display text-sm font-bold tracking-[0.25em] text-emerald-300 uppercase">
+            Match started — stream is live
+          </span>
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-between gap-4">
+        <p class="text-xs text-silver capitalize">
+          {dateLabel} · {match.time} CET
+        </p>
+        <span class="font-display inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.25em] text-nebula uppercase transition-colors group-hover:text-nebula-light">
+          Match details
+          <svg class="size-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
+        </span>
+      </div>
+    </button>
+  ) : (
+    <button
+      type="button"
+      class="glass glass-hover flex w-full items-center gap-4 p-4 text-left sm:p-5"
+      data-modal-target={modalId}
+      aria-haspopup="dialog"
+    >
+      <span
+        class="font-display grid size-14 shrink-0 place-items-center rounded-xl border border-halo bg-white/5 text-xs font-bold tracking-widest text-silver"
+        aria-hidden="true"
+      >
+        {match.tag}
+      </span>
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-semibold text-starlight">
+          <img
+            src={teamLogo}
+            alt="WNA"
+            class="mr-1 inline-block size-5 -translate-y-px"
+            loading="lazy"
+          />
+          <span class="text-nebula-light">White Nebula</span>
+          <span class="text-faint">vs</span>
+          {match.opponent}
+        </p>
+        <p class="truncate text-xs text-dim">
+          {divisionName} · {match.competition} · {match.format}
+        </p>
+      </div>
+      <div class="hidden shrink-0 text-right sm:block">
+        <p class="text-xs font-medium text-silver capitalize">{dateLabel}</p>
+        <p class="text-xs text-faint">{match.time} CET</p>
+      </div>
+      {match.score && (
+        <span class="font-display shrink-0 text-2xl font-black text-starlight">{match.score}</span>
+      )}
+      <span
+        class:list={[
+          "font-display shrink-0 rounded-lg border px-3 py-1.5 text-[10px] font-bold tracking-[0.2em] uppercase",
+          statusStyle,
+        ]}
+      >
+        {statusLabel}
+      </span>
+    </button>
+  )
+}
+
+<dialog id={modalId} class="m-auto w-[min(92vw,30rem)] rounded-3xl bg-transparent p-0 backdrop:bg-black/70">
+  <div class="glass nebula-glow relative p-8">
+    <button
+      type="button"
+      class="absolute top-4 right-4 grid size-9 place-items-center rounded-full border border-halo text-dim transition hover:text-starlight"
+      data-modal-close
+      aria-label="Close"
+    >
+      <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+
+    <p class="eyebrow">{divisionName}</p>
+    <h3 class="font-display mt-2 text-3xl font-black tracking-wide text-starlight uppercase">
+      <img
+        src={teamLogo}
+        alt="WNA"
+        class="mr-1 inline-block size-8 -translate-y-0.5"
+        loading="lazy"
+      />
+      White Nebula <span class="text-faint">vs</span> {match.opponent}
+    </h3>
+    <p class="mt-1 text-xs text-dim">{match.competition}</p>
+
+    <dl class="mt-6 grid grid-cols-3 gap-3">
+      <div class="rounded-xl border border-halo bg-white/[0.03] p-3 text-center">
+        <dt class="text-[9px] font-semibold tracking-[0.25em] text-faint uppercase">Date</dt>
+        <dd class="font-display mt-1 text-sm font-bold text-starlight capitalize">{dateLabel}</dd>
+      </div>
+      <div class="rounded-xl border border-halo bg-white/[0.03] p-3 text-center">
+        <dt class="text-[9px] font-semibold tracking-[0.25em] text-faint uppercase">Time</dt>
+        <dd class="font-display mt-1 text-sm font-bold text-starlight">{match.time} CET</dd>
+      </div>
+      <div class="rounded-xl border border-halo bg-white/[0.03] p-3 text-center">
+        <dt class="text-[9px] font-semibold tracking-[0.25em] text-faint uppercase">Format</dt>
+        <dd class="font-display mt-1 text-sm font-bold text-nebula-light">{match.format}</dd>
+      </div>
+    </dl>
+
+    {
+      match.score && (
+        <div class="mt-4 flex items-center justify-between rounded-xl border border-halo bg-white/[0.03] px-5 py-4">
+          <span class="font-display text-xs font-bold tracking-[0.25em] text-dim uppercase">
+            Final score
+          </span>
+          <span class="font-display text-3xl font-black text-starlight">{match.score}</span>
+          <span
+            class:list={[
+              "font-display rounded-lg border px-3 py-1.5 text-[10px] font-bold tracking-[0.2em] uppercase",
+              statusStyle,
+            ]}
+          >
+            {statusLabel}
+          </span>
+        </div>
+      )
+    }
+
+    {
+      match.maps && match.maps.length > 0 && (
+        <div class="mt-4">
+          <p class="text-[9px] font-semibold tracking-[0.25em] text-faint uppercase">Map by map</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            {match.maps.map((result, mapIndex) => (
+              <span
+                class:list={[
+                  "font-display grid size-9 place-items-center rounded-lg border text-xs font-black uppercase",
+                  result === "W"
+                    ? "border-emerald-400/40 bg-emerald-400/10 text-emerald-300"
+                    : "border-red-400/40 bg-red-400/10 text-red-300",
+                ]}
+                title={`Map ${mapIndex + 1} — ${result === "W" ? "Win" : "Loss"}`}
+              >
+                {result}
+              </span>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    {
+      isUpcoming && (
+        <div class="mt-4">
+          <div
+            class="grid grid-cols-4 gap-2"
+            data-countdown={isoDate}
+            aria-label="Countdown to match start"
+          >
+          {[
+            ["Days", "days"],
+            ["Hours", "hours"],
+            ["Min", "minutes"],
+            ["Sec", "seconds"],
+          ].map(([label, unit]) => (
+            <div class="rounded-xl border border-halo bg-white/[0.03] px-2 py-3 text-center">
+              <span
+                class="font-display block text-xl font-black text-nebula-light tabular-nums"
+                data-countdown-unit={unit}
+              >
+                --
+              </span>
+              <span class="mt-0.5 block text-[9px] font-semibold tracking-[0.2em] text-faint uppercase">
+                {label}
+              </span>
+            </div>
+          ))}
+          </div>
+          <div
+            class="hidden items-center justify-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-400/10 px-4 py-3"
+            data-live-badge
+          >
+            <span class="size-2 animate-pulse rounded-full bg-emerald-400" aria-hidden="true"></span>
+            <span class="font-display text-xs font-bold tracking-[0.2em] text-emerald-300 uppercase">
+              Match started — stream is live
+            </span>
+          </div>
+        </div>
+      )
+    }
+
+    <div class="mt-6 flex flex-wrap gap-2">
+      <a
+        href={match.streamUrl}
+        class="font-display nebula-glow flex-1 rounded-xl bg-nebula px-5 py-3 text-center text-xs font-bold tracking-[0.2em] text-void uppercase transition hover:brightness-110"
+      >
+        {isUpcoming ? "Watch live" : "Watch replay"}
+      </a>
+      {divisionSlug && (
+        <a
+          href={`${import.meta.env.BASE_URL}roster/${divisionSlug}`}
+          class="font-display flex-1 rounded-xl border border-halo bg-white/5 px-5 py-3 text-center text-xs font-bold tracking-[0.2em] text-silver uppercase transition hover:border-nebula/40 hover:text-nebula-light"
+        >
+          See the roster
+        </a>
+      )}
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const countdowns = document.querySelectorAll<HTMLElement>("[data-countdown]");
+
+  function updateCountdowns() {
+    for (const node of countdowns) {
+      const target = new Date(node.dataset.countdown ?? "").getTime();
+      if (Number.isNaN(target)) continue;
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        node.classList.add("hidden");
+        node.parentElement?.querySelector("[data-live-badge]")?.classList.remove("hidden");
+        continue;
+      }
+      const units = {
+        days: Math.max(0, Math.floor(diff / 86_400_000)),
+        hours: Math.max(0, Math.floor((diff / 3_600_000) % 24)),
+        minutes: Math.max(0, Math.floor((diff / 60_000) % 60)),
+        seconds: Math.max(0, Math.floor((diff / 1_000) % 60)),
+      };
+      node.querySelectorAll<HTMLElement>("[data-countdown-unit]").forEach((el) => {
+        const value = units[el.dataset.countdownUnit as keyof typeof units];
+        el.textContent = String(value).padStart(2, "0");
+      });
+    }
+  }
+
+  updateCountdowns();
+  setInterval(updateCountdowns, 1_000);
+
+  document.querySelectorAll<HTMLButtonElement>("[data-modal-target]").forEach((card) => {
+    if (!card.dataset.modalTarget?.startsWith("match-modal-")) return;
+    const modal = document.getElementById(card.dataset.modalTarget);
+    if (!(modal instanceof HTMLDialogElement)) return;
+    card.addEventListener("click", () => modal.showModal());
+    modal.querySelector("[data-modal-close]")?.addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) modal.close();
+    });
+  });
+</script>

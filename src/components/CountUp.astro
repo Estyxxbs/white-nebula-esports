@@ -1,0 +1,26 @@
+---
+interface Props {
+  value: number | null;
+  suffix?: string;
+  label: string;
+  duration?: number;
+}
+
+const { value, suffix = "", label, duration = 1600 } = Astro.props;
+---
+
+<div class="glass glass-hover p-8 text-center">
+  <dd class="font-display text-5xl font-black text-starlight" aria-label={value === null ? "Infinite" : String(value)}>
+    {
+      value === null ? (
+        <span class="bg-gradient-to-r from-nebula via-nebula-light to-comet bg-clip-text text-transparent">∞</span>
+      ) : (
+        <span data-count={value} data-duration={duration} class="tabular-nums">
+          0
+        </span>
+      )
+    }
+    <span class="text-nebula">{suffix}</span>
+  </dd>
+  <dt class="mt-2 text-[11px] font-semibold tracking-[0.25em] text-faint uppercase">{label}</dt>
+</div>

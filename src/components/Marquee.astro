@@ -1,0 +1,18 @@
+---
+import { marqueeWords } from "../data/team";
+
+const words = [...marqueeWords, ...marqueeWords];
+---
+
+<div class="relative overflow-hidden border-y border-halo py-5" aria-hidden="true">
+  <div class="animate-marquee flex w-max items-center gap-10">
+    {
+      words.map((word) => (
+        <span class="font-display flex items-center gap-10 text-xl font-bold tracking-[0.3em] text-dim/70 uppercase whitespace-nowrap">
+          {word}
+          <span class="text-nebula/60">✦</span>
+        </span>
+      ))
+    }
+  </div>
+</div>

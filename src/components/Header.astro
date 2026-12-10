@@ -1,0 +1,110 @@
+---
+import { team, nav } from "../data/team";
+import AmbientAudio from "./AmbientAudio.astro";
+---
+
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<header class="fixed inset-x-0 top-0 z-50">
+  <div class="mx-auto max-w-6xl px-4 pt-4">
+    <div class="glass flex h-16 items-center justify-between rounded-2xl px-5 backdrop-blur-xl">
+      <a href={`${import.meta.env.BASE_URL}#home`} class="flex items-center gap-3">
+        <span class="grid size-9 place-items-center rounded-xl border border-halo bg-white/5">
+          <img
+            src={`${import.meta.env.BASE_URL}logo-wna.png`}
+            alt=""
+            class="size-7"
+            loading="eager"
+          />
+        </span>
+        <span class="font-display text-base font-bold tracking-[0.28em] text-starlight">
+          {team.name}
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        {
+          nav.map((link) => (
+            <a
+              href={`${import.meta.env.BASE_URL}${link.href}`}
+              class="font-display rounded-lg px-3 py-2 text-sm font-semibold tracking-[0.14em] text-dim uppercase transition-colors hover:text-starlight"
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <AmbientAudio />
+        <a
+          href={`${import.meta.env.BASE_URL}#contact`}
+          class="nebula-glow font-display hidden rounded-xl bg-nebula px-5 py-2.5 text-sm font-bold tracking-[0.14em] text-void uppercase transition hover:brightness-110 lg:block"
+        >
+          Join us
+        </a>
+      </div>
+
+      <button id="menu-btn" class="text-silver lg:hidden" aria-label="Open menu" aria-expanded="false">
+        <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <nav
+      id="menu-mobile"
+      class="glass mt-2 hidden flex-col gap-1 rounded-2xl p-3 lg:hidden"
+      aria-label="Mobile"
+    >
+      {
+        nav.map((link) => (
+          <a
+            href={`${import.meta.env.BASE_URL}${link.href}`}
+            class="font-display rounded-lg px-4 py-2.5 text-sm font-semibold tracking-[0.14em] text-silver uppercase transition-colors hover:bg-white/5 hover:text-starlight"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const bar = document.getElementById("scroll-progress");
+  const onScroll = () => {
+    if (!bar) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+  };
+  document.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const btn = document.getElementById("menu-btn");
+  const menu = document.getElementById("menu-mobile");
+  btn?.addEventListener("click", () => {
+    const open = menu?.classList.toggle("hidden") === false;
+    btn.setAttribute("aria-expanded", String(open));
+  });
+  menu?.querySelectorAll("a").forEach((link) =>
+    link.addEventListener("click", () => {
+      menu.classList.add("hidden");
+      btn?.setAttribute("aria-expanded", "false");
+    }),
+  );
+</script>
+
+<style>
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    z-index: 200;
+    background: linear-gradient(90deg, #7f97ff, #c4d5ff, #a9e4ff);
+    box-shadow: 0 0 12px rgba(140, 170, 255, 0.7);
+    pointer-events: none;
+  }
+</style>
