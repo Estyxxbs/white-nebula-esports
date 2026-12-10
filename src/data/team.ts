@@ -95,7 +95,7 @@ export const upcomingMatches: Match[] = [
     time: "20:00",
     status: "upcoming",
     format: "BO3",
-    streamUrl: "#",
+    streamUrl: "https://www.youtube.com/@leolbsfr",
   },
   {
     id: "m2",
@@ -107,7 +107,7 @@ export const upcomingMatches: Match[] = [
     time: "21:00",
     status: "upcoming",
     format: "BO3",
-    streamUrl: "#",
+    streamUrl: "https://www.youtube.com/@leolbsfr",
   },
   {
     id: "m3",
@@ -119,7 +119,7 @@ export const upcomingMatches: Match[] = [
     time: "21:00",
     status: "upcoming",
     format: "BO5",
-    streamUrl: "#",
+    streamUrl: "https://www.youtube.com/@leolbsfr",
   },
 ];
 
@@ -136,7 +136,7 @@ export const recentResults: Match[] = [
     score: "3 – 1",
     format: "BO5",
     maps: ["W", "W", "L", "W"],
-    streamUrl: "#",
+    streamUrl: "https://www.youtube.com/@WNAesportbs",
   },
   {
     id: "r3",
@@ -150,7 +150,7 @@ export const recentResults: Match[] = [
     score: "1 – 2",
     format: "BO3",
     maps: ["L", "W", "L"],
-    streamUrl: "#",
+    streamUrl: "https://www.youtube.com/@WNAesportbs",
   },
   {
     id: "r4",
@@ -164,7 +164,7 @@ export const recentResults: Match[] = [
     score: "3 – 2",
     format: "BO5",
     maps: ["W", "L", "W", "L", "W"],
-    streamUrl: "#",
+    streamUrl: "https://www.youtube.com/@WNAesportbs",
   },
 ];
 
@@ -448,14 +448,14 @@ export const socials: Social[] = [
   {
     name: "YouTube",
     description: "Highlights, vlogs and full match VODs.",
-    url: "https://youtube.com/",
+    url: "https://www.youtube.com/@WNAesportbs",
     icon: "youtube",
     accent: "#FF0033",
   },
   {
     name: "TikTok",
     description: "Clips, trends and behind-the-scenes madness.",
-    url: "https://tiktok.com/",
+    url: "https://www.tiktok.com/@WNAesportbs",
     icon: "tiktok",
     accent: "#25F4EE",
   },
