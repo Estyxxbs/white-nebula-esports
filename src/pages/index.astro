@@ -8,6 +8,7 @@ import CountUp from "../components/CountUp.astro";
 import CountUpScript from "../components/CountUpScript.astro";
 import Marquee from "../components/Marquee.astro";
 import MatchRow from "../components/MatchRow.astro";
+import LatestVideos from "../components/LatestVideos.astro";
 import {
   team,
   divisions,
@@ -598,6 +599,7 @@ const others = products.filter((product) => product !== featured);
       <div class="mt-12 grid gap-5 md:grid-cols-3">
         {socials.map((social) => <SocialCard social={social} />)}
       </div>
+      <LatestVideos />
     </div>
   </section>
 
@@ -718,6 +720,7 @@ const others = products.filter((product) => product !== featured);
       <form
         id="contact-form"
         data-email={team.email}
+        data-web3forms-key={team.web3formsKey}
         class="glass mx-auto mt-12 max-w-2xl rounded-3xl p-8 text-left"
       >
         <div class="grid gap-5 sm:grid-cols-2">
@@ -770,6 +773,7 @@ const others = products.filter((product) => product !== featured);
         >
           Send message
         </button>
+        <p id="cf-status" class="mt-4 hidden text-center text-xs font-semibold text-nebula-light"></p>
         <p class="mt-4 text-center text-xs text-faint" data-fr="Ouvre ton application mail avec le message pré-rempli.">
           Opens your mail app with the message pre-filled.
         </p>
@@ -788,18 +792,64 @@ const others = products.filter((product) => product !== featured);
     });
 
     const contactForm = document.getElementById("contact-form") as HTMLFormElement | null;
-  contactForm?.addEventListener("submit", (event) => {
+  const cfStatus = document.getElementById("cf-status");
+
+  function showStatus(textFr: string, textEn: string, isError = false) {
+    if (!cfStatus) return;
+    cfStatus.textContent = document.documentElement.lang === "fr" ? textFr : textEn;
+    cfStatus.classList.remove("hidden");
+    cfStatus.classList.toggle("text-red-300", isError);
+    cfStatus.classList.toggle("text-nebula-light", !isError);
+  }
+
+  function mailtoHref(pseudo: string, subject: string, message: string): string {
+    const email = contactForm?.dataset.email ?? "";
+    return `mailto:${email}?subject=${encodeURIComponent(`[WNA] ${subject} — ${pseudo}`)}&body=${encodeURIComponent(message)}`;
+  }
+
+  contactForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const email = contactForm.dataset.email ?? "";
-    if (!email) return;
     const pseudo =
       (document.getElementById("cf-pseudo") as HTMLInputElement | null)?.value.trim() || "Anonymous";
     const subject =
       (document.getElementById("cf-subject") as HTMLSelectElement | null)?.value || "Contact";
     const message =
       (document.getElementById("cf-message") as HTMLTextAreaElement | null)?.value.trim() || "";
-    const mailto = `mailto:${email}?subject=${encodeURIComponent(`[WNA] ${subject} — ${pseudo}`)}&body=${encodeURIComponent(message)}`;
-    window.location.href = mailto;
+    const key = contactForm.dataset.web3formsKey ?? "";
+    const submitBtn = contactForm.querySelector<HTMLButtonElement>("button[type=submit]");
+
+    // Pas de clé Web3Forms configurée → ouverture de l'application mail pré-remplie.
+    if (!key) {
+      window.location.href = mailtoHref(pseudo, subject, message);
+      return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: key,
+          subject: `[WNA] ${subject} — ${pseudo}`,
+          from_name: `${pseudo} (site White Nebula)`,
+          message: `${message}\n\nSubject: ${subject}\nPseudo: ${pseudo}`,
+        }),
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error("send failed");
+      showStatus("Message envoyé — merci ! Nous te répondrons vite.", "Message sent — thank you! We'll get back to you soon.");
+      contactForm.reset();
+    } catch {
+      showStatus(
+        "Envoi direct impossible — ton application mail s'ouvre avec le message pré-rempli.",
+        "Direct send failed — your mail app opens with the message pre-filled.",
+        true,
+      );
+      window.location.href = mailtoHref(pseudo, subject, message);
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 
   const tabs = document.querySelectorAll<HTMLButtonElement>("[data-tab]");

@@ -77,7 +77,7 @@ body {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--color-halo);
   border-radius: 1.125rem;
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(9px);
 }
 
 @utility glass-hover {
@@ -122,5 +122,13 @@ body {
   [data-reveal].revealed {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* --- Fluidité : rendu paresseux des sections hors écran (le hero reste exclu) --- */
+@media (prefers-reduced-motion: no-preference) {
+  main > section:not(#home) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 55rem;
   }
 }

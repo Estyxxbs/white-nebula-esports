@@ -36,6 +36,9 @@ export const team = {
   description:
     "White Nebula Esport is a competitive organization dedicated to talent development, performance, and building a strong and united community. Welcome to White Nebula Esports official website.",
   email: "contact.whitenebula.esports@gmail.com",
+  // Web3Forms (https://web3forms.com) — colle ta clé d'accès ici pour un envoi direct des mails.
+  // Tant que la clé est vide, le formulaire ouvre l'application mail pré-remplie (mailto).
+  web3formsKey: "",
 };
 
 export const nav = [

@@ -82,6 +82,18 @@ const navFr: Record<string, string> = {
       </button>
     </div>
 
+    <a
+      href={`${import.meta.env.BASE_URL}#contact`}
+      class="glass glass-hover mt-2 hidden items-center justify-center gap-3 rounded-xl px-4 py-2 text-[11px] font-bold tracking-[0.25em] text-nebula-light uppercase lg:flex"
+    >
+      <span class="relative flex size-2" aria-hidden="true">
+        <span class="absolute inline-flex size-full animate-ping rounded-full bg-nebula opacity-75"></span>
+        <span class="relative inline-flex size-2 rounded-full bg-nebula"></span>
+      </span>
+      <span data-fr="Tryouts ouvertes — rejoins-nous !">Tryouts open — join us!</span>
+      <span aria-hidden="true">→</span>
+    </a>
+
     <nav
       id="menu-mobile"
       class="glass mt-2 hidden flex-col gap-1 rounded-2xl p-3 lg:hidden"
