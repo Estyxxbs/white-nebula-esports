@@ -1,0 +1,67 @@
+---
+// Widget Discord — membres en ligne du serveur, en direct.
+// Nécessite team.discordServerId dans src/data/team.ts + widget activé sur le serveur.
+import { team } from "../data/team";
+const { discordServerId } = team;
+---
+
+{discordServerId && (
+  <div
+    id="discord-widget"
+    class="glass flex items-center justify-between gap-4 rounded-2xl p-5"
+    data-server-id={discordServerId}
+  >
+    <div class="flex items-center gap-3">
+      <span class="relative flex size-3" aria-hidden="true">
+        <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex size-3 rounded-full bg-emerald-400"></span>
+      </span>
+      <div>
+        <p class="font-display text-sm font-bold tracking-[0.2em] text-starlight uppercase">Discord</p>
+        <p class="text-xs text-dim">
+          <span id="discord-online" class="font-bold text-emerald-300">--</span>
+          <span data-fr="membres en ligne">members online</span>
+        </p>
+      </div>
+    </div>
+    <a
+      id="discord-invite"
+      href="https://discord.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-display rounded-xl border border-nebula/40 bg-nebula/10 px-5 py-2.5 text-xs font-bold tracking-[0.2em] text-nebula-light uppercase transition hover:bg-nebula/20"
+      data-fr="Rejoindre"
+    >
+      Join
+    </a>
+  </div>
+)}
+
+{discordServerId && (
+  <script>
+    const widget = document.getElementById("discord-widget");
+    const serverId = widget?.dataset.serverId ?? "";
+
+    async function loadWidget() {
+      if (!widget || !serverId) return;
+      try {
+        const res = await fetch(`https://discord.com/api/guilds/${serverId}/widget.json`, {
+          signal: AbortSignal.timeout(10_000),
+        });
+        if (!res.ok) throw new Error("widget unavailable");
+        const data = await res.json();
+        const online = document.getElementById("discord-online");
+        const invite = document.getElementById("discord-invite");
+        if (online && typeof data.presence_count === "number") {
+          online.textContent = String(data.presence_count);
+        }
+        if (invite && data.instant_invite) invite.href = data.instant_invite;
+      } catch {
+        widget?.classList.add("hidden");
+      }
+    }
+
+    loadWidget();
+    setInterval(loadWidget, 5 * 60_000);
+  </script>
+)}

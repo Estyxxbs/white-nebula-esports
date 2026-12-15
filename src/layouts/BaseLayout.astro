@@ -5,6 +5,7 @@ import Footer from "../components/Footer.astro";
 import Starfield from "../components/Starfield.astro";
 import UiSounds from "../components/UiSounds.astro";
 import { team } from "../data/team";
+import { team } from "../data/team";
 
 const siteUrl = `https://estyxxbs.github.io${import.meta.env.BASE_URL}`;
 ---
@@ -63,5 +64,13 @@ const siteUrl = `https://estyxxbs.github.io${import.meta.env.BASE_URL}`;
         revealables.forEach((el) => el.classList.add("revealed"));
       }
     </script>
+      {team.goatcounterCode && (
+      <script
+        is:inline
+        async
+        data-goatcounter={`https://${team.goatcounterCode}.goatcounter.com/count`}
+        src="//gc.zgo.at/count.js"
+      ></script>
+    )}
   </body>
 </html>

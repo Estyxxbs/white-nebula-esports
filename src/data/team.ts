@@ -4,6 +4,7 @@ export type Player = {
   role: string;
   photo: string;
   bio: string;
+  bioFr?: string;
 };
 
 export type StaffMember = {
@@ -12,6 +13,7 @@ export type StaffMember = {
   tag: string;
   photo: string;
   bio: string;
+  bioFr?: string;
 };
 
 export type Division = {
@@ -39,6 +41,12 @@ export const team = {
   // Web3Forms (https://web3forms.com) — colle ta clé d'accès ici pour un envoi direct des mails.
   // Tant que la clé est vide, le formulaire ouvre l'application mail pré-remplie (mailto).
   web3formsKey: "",
+  // Widget Discord : colle l'ID de ton serveur (Paramètres serveur > Widget > activer).
+  // Tant que l'ID est vide, le widget n'apparaît pas.
+  discordServerId: "",
+  // Compteur de visites GoatCounter (https://www.goatcounter.com, gratuit sans cookies).
+  // Crée un compte, note le sous-domaine (ex: "wna" pour wna.goatcounter.com) et colle-le ici.
+  goatcounterCode: "",
 };
 
 export const nav = [
@@ -181,6 +189,7 @@ export const divisions: Division[] = [
         role: "Competitive Player",
         photo: "/avatars/pp-placeholder.png",
         bio: "Profile coming soon.",
+    bioFr: "Profil bientôt disponible.",
       },
       {
         pseudo: "Jatui0p",
@@ -205,30 +214,35 @@ export const divisions: Division[] = [
         role: "Entry",
         photo: "/avatars/pp-placeholder.png",
         bio: "Academy captain and youngest member of the organization. Already outplaying veterans in scrims.",
+    bioFr: "Capitaine de l'Academy et plus jeune membre de l'organisation. Déjà au niveau des vétérans en scrims.",
       },
       {
         pseudo: "ARLO",
         role: "Aggro",
         photo: "/avatars/pp-placeholder.png",
         bio: "Pure mechanics and fearless engagement. A future main-roster star in the making.",
+    bioFr: "Mécaniques pures et engagements sans peur. Une future star du roster principal en devenir.",
       },
       {
         pseudo: "PIXEL",
         role: "Strategist",
         photo: "/avatars/pp-placeholder.png",
         bio: "Studies every tournament replay twice. Turns theory into winning game plans.",
+    bioFr: "Étudie chaque replay de tournoi deux fois. Transforme la théorie en plans de jeu gagnants.",
       },
       {
         pseudo: "DEX",
         role: "Flex",
         photo: "/avatars/pp-placeholder.png",
         bio: "Adapts to any mode, any comp, any opponent. The most complete profile of the academy.",
+    bioFr: "S'adapte à tous les modes, toutes les comps, tous les adversaires. Le profil le plus complet de l'académie.",
       },
       {
         pseudo: "RAVEN",
         role: "Support",
         photo: "/avatars/pp-placeholder.png",
         bio: "Silent but deadly. Makes her teammates better with flawless positioning and vision.",
+    bioFr: "Silencieuse mais redoutable. Rend ses coéquipiers meilleurs grâce à un placement et une vision irréprochables.",
       },
     ],
   },
@@ -335,6 +349,7 @@ export const staff: StaffMember[] = [
     tag: "@staffone",
     photo: "/avatars/pp-placeholder.png",
     bio: "Keeps the team organized, plans the schedules and makes sure every player can focus on performing.",
+    bioFr: "Garde l'équipe organisée, planifie les emplois du temps et s'assure que chaque joueur peut se concentrer sur la performance.",
   },
   {
     name: "STAFF TWO",
@@ -342,6 +357,7 @@ export const staff: StaffMember[] = [
     tag: "@stafftwo",
     photo: "/avatars/pp-placeholder.png",
     bio: "Builds strategies, reviews games and pushes the rosters to reach their full competitive potential.",
+    bioFr: "Construit les stratégies, analyse les games et pousse les rosters à atteindre leur plein potentiel compétitif.",
   },
   {
     name: "STAFF THREE",
@@ -349,6 +365,7 @@ export const staff: StaffMember[] = [
     tag: "@staffthree",
     photo: "/avatars/pp-placeholder.png",
     bio: "Breaks down every opponent's playbook and turns data into actionable game plans.",
+    bioFr: "Décortique le playbook de chaque adversaire et transforme les données en plans de jeu concrets.",
   },
   {
     name: "STAFF FOUR",
@@ -356,6 +373,7 @@ export const staff: StaffMember[] = [
     tag: "@stafffour",
     photo: "/avatars/pp-placeholder.png",
     bio: "Works one-on-one with players on mechanics, mental game and consistency.",
+    bioFr: "Travaille en tête-à-tête avec les joueurs sur les mécaniques, le mental et la régularité.",
   },
   {
     name: "STAFF FIVE",
@@ -363,6 +381,7 @@ export const staff: StaffMember[] = [
     tag: "@stafffive",
     photo: "/avatars/pp-placeholder.png",
     bio: "Creates the videos, graphics and social content that tell the story of White Nebula.",
+    bioFr: "Crée les vidéos, les visuels et le contenu social qui racontent l'histoire de White Nebula.",
   },
   {
     name: "STAFF SIX",
@@ -370,6 +389,7 @@ export const staff: StaffMember[] = [
     tag: "@staffsix",
     photo: "/avatars/pp-placeholder.png",
     bio: "Keeps the community engaged across every platform, from announcements to behind-the-scenes.",
+    bioFr: "Fait vivre la communauté sur toutes les plateformes, des annonces aux coulisses.",
   },
   {
     name: "STAFF SEVEN",
@@ -377,6 +397,7 @@ export const staff: StaffMember[] = [
     tag: "@staffseven",
     photo: "/avatars/pp-placeholder.png",
     bio: "Shapes the visual identity of the Nebula — from jerseys to tournament banners.",
+    bioFr: "Façonne l'identité visuelle de la Nebula — des maillots aux bannières de tournois.",
   },
   {
     name: "STAFF EIGHT",
@@ -384,6 +405,7 @@ export const staff: StaffMember[] = [
     tag: "@staffeight",
     photo: "/avatars/pp-placeholder.png",
     bio: "The bridge between the Nebula and its fans. Runs Discord events, giveaways and watch parties.",
+    bioFr: "Le pont entre la Nebula et ses fans. Anime les événements Discord, giveaways et watch parties.",
   },
 ];
 
@@ -452,9 +474,9 @@ export const faq: FaqItem[] = [
     question: "How can I join White Nebula?",
     questionFr: "Comment rejoindre White Nebula ?",
     answer:
-      "Tryouts open regularly for every division. Contact us through the form below or on Discord with your pseudo, main brawlers, trophies and availability.",
+      "Tryouts open regularly for every division. Apply through our tryouts page or on Discord with your pseudo, main brawlers, trophies and availability.",
     answerFr:
-      "Des essais sont ouverts régulièrement pour chaque division. Contacte-nous via le formulaire ci-dessous ou sur Discord avec ton pseudo, tes brawlers principaux, tes trophées et tes disponibilités.",
+      "Des essais sont ouverts régulièrement pour chaque division. Postule via notre page essais ou sur Discord avec ton pseudo, tes brawlers principaux, tes trophées et tes disponibilités.",
   },
   {
     question: "Is there a minimum age?",
@@ -498,6 +520,7 @@ export const president = {
   role: "President & CEO",
   photo: "/avatars/president-01.svg",
   bio: "Founder and president of White Nebula Esports. His vision: develop raw talent, push performance to the highest level and build a strong, united community. Full biography coming soon.",
+    bioFr: "Fondateur et président de White Nebula Esports. Sa vision : développer les talents bruts, pousser la performance au plus haut niveau et construire une communauté forte et unie. Biographie complète bientôt disponible.",
 };
 
 export const vicePresident = {
@@ -506,6 +529,7 @@ export const vicePresident = {
   role: "Vice-President",
   photo: "/avatars/vice-president-01.svg",
   bio: "Right hand of the president, driving daily operations and supporting every roster. Full biography coming soon.",
+    bioFr: "Bras droit du président, pilote les opérations quotidiennes et soutient chaque roster. Biographie complète bientôt disponible.",
 };
 
 export const products: Product[] = [
@@ -644,3 +668,16 @@ export const sponsorNotes = {
   unitFr:
     "Options à l'unité : vidéo dédiée 15 € · logo maillot (saison) 50 € · post TikTok 10 € · formules annuelles : 2 mois offerts.",
 };
+
+/* ============================================================
+   🏆  HISTORIQUE COMPLET DES MATCHS — AJOUTE TES RÉSULTATS ICI
+   ------------------------------------------------------------
+   • Même format que les matchs ci-dessus (division, opponent,
+     tag, competition, date, time, status, score, format, maps,
+     streamUrl).
+   • status : "win" ou "loss" (jamais "upcoming" ici).
+   • La page /matches calcule automatiquement le bilan W/L
+     et les filtres par roster à partir de cette liste.
+   ============================================================ */
+
+export const matchHistory: Match[] = [...recentResults];

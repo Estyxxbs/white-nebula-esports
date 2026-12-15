@@ -9,6 +9,7 @@ import CountUpScript from "../components/CountUpScript.astro";
 import Marquee from "../components/Marquee.astro";
 import MatchRow from "../components/MatchRow.astro";
 import LatestVideos from "../components/LatestVideos.astro";
+import DiscordWidget from "../components/DiscordWidget.astro";
 import { sponsorTiers, sponsorNotes } from "../data/team";
 import {
   team,
@@ -451,7 +452,14 @@ const others = products.filter((product) => product !== featured);
         >
           See the last matches
         </a>
-        <span class="text-xs text-faint" data-fr="Historique complet et streams en direct sur nos chaînes.">Full match history and live streams on our channels.</span>
+        <a
+          href={`${import.meta.env.BASE_URL}matches`}
+          class="font-display rounded-xl border border-nebula/40 bg-nebula/10 px-8 py-4 text-sm font-bold tracking-[0.25em] text-nebula-light uppercase transition hover:bg-nebula/20"
+          data-fr="Historique des matchs"
+        >
+          Match history
+        </a>
+        <span class="text-xs text-faint" data-fr="Streams en direct sur nos chaînes.">Live streams on our channels.</span>
       </div>
     </div>
   </section>
@@ -599,6 +607,9 @@ const others = products.filter((product) => product !== featured);
       />
       <div class="mt-12 grid gap-5 md:grid-cols-3">
         {socials.map((social) => <SocialCard social={social} />)}
+      </div>
+      <div class="mt-6">
+        <DiscordWidget />
       </div>
       <LatestVideos />
     </div>

@@ -28,6 +28,10 @@ const divisionName =
   divisions.find((division) => division.id === match.division)?.name ?? match.division;
 const divisionSlug = divisions.find((division) => division.id === match.division)?.id;
 const modalId = `match-modal-${match.id}`;
+const statusLabelFr = isUpcoming ? "\u00c0 venir" : match.status === "win" ? "Victoire" : "D\u00e9faite";
+const shareText = isUpcoming
+  ? `White Nebula vs ${match.opponent} — ${match.competition} · ${dateLabel} ${match.time} CET`
+  : `White Nebula ${match.score ?? ""} vs ${match.opponent} — ${match.competition}`;
 const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
 ---
 
@@ -46,7 +50,7 @@ const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
       <div class="flex flex-wrap items-center justify-between gap-3">
         <span class="font-display inline-flex items-center gap-2 rounded-lg bg-nebula px-3 py-1.5 text-[11px] font-bold tracking-[0.25em] text-void uppercase">
           <span class="size-1.5 animate-pulse rounded-full bg-void" aria-hidden="true" />
-          Next match
+          <span data-fr="Prochain match">Next match</span>
         </span>
         <span class="font-display rounded-lg border border-halo bg-white/5 px-3 py-1.5 text-[10px] font-bold tracking-[0.2em] text-silver uppercase">
           {match.format}
@@ -81,11 +85,11 @@ const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
           aria-label="Countdown to match start"
         >
         {[
-          ["Days", "days"],
-          ["Hours", "hours"],
-          ["Min", "minutes"],
-          ["Sec", "seconds"],
-        ].map(([label, unit]) => (
+          ["Days", "days", "Jours"],
+          ["Hours", "hours", "Heures"],
+          ["Min", "minutes", "Min"],
+          ["Sec", "seconds", "Sec"],
+        ].map(([label, unit, labelFr]) => (
           <div class="rounded-xl border border-halo bg-white/[0.03] px-2 py-3 text-center">
             <span
               class="font-display block text-2xl font-black text-nebula-light tabular-nums"
@@ -93,7 +97,7 @@ const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
             >
               --
             </span>
-            <span class="mt-0.5 block text-[9px] font-semibold tracking-[0.25em] text-faint uppercase">
+            <span class="mt-0.5 block text-[9px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr={labelFr}>
               {label}
             </span>
           </div>
@@ -105,7 +109,7 @@ const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
         >
           <span class="size-2 animate-pulse rounded-full bg-emerald-400" aria-hidden="true"></span>
           <span class="font-display text-sm font-bold tracking-[0.25em] text-emerald-300 uppercase">
-            Match started — stream is live
+            <span data-fr="Match commencé — stream en direct">Match started — stream is live</span>
           </span>
         </div>
       </div>
@@ -114,7 +118,7 @@ const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
           {dateLabel} · {match.time} CET
         </p>
         <span class="font-display inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.25em] text-nebula uppercase transition-colors group-hover:text-nebula-light">
-          Match details
+          <span data-fr="Détails du match">Match details</span>
           <svg class="size-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
           </svg>
@@ -163,7 +167,7 @@ const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
           statusStyle,
         ]}
       >
-        {statusLabel}
+        <span data-fr={statusLabelFr}>{statusLabel}</span>
       </span>
     </button>
   )
@@ -196,15 +200,15 @@ const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
 
     <dl class="mt-6 grid grid-cols-3 gap-3">
       <div class="rounded-xl border border-halo bg-white/[0.03] p-3 text-center">
-        <dt class="text-[9px] font-semibold tracking-[0.25em] text-faint uppercase">Date</dt>
+        <dt class="text-[9px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr="Date">Date</dt>
         <dd class="font-display mt-1 text-sm font-bold text-starlight capitalize">{dateLabel}</dd>
       </div>
       <div class="rounded-xl border border-halo bg-white/[0.03] p-3 text-center">
-        <dt class="text-[9px] font-semibold tracking-[0.25em] text-faint uppercase">Time</dt>
+        <dt class="text-[9px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr="Heure">Time</dt>
         <dd class="font-display mt-1 text-sm font-bold text-starlight">{match.time} CET</dd>
       </div>
       <div class="rounded-xl border border-halo bg-white/[0.03] p-3 text-center">
-        <dt class="text-[9px] font-semibold tracking-[0.25em] text-faint uppercase">Format</dt>
+        <dt class="text-[9px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr="Format">Format</dt>
         <dd class="font-display mt-1 text-sm font-bold text-nebula-light">{match.format}</dd>
       </div>
     </dl>
@@ -213,7 +217,7 @@ const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
       match.score && (
         <div class="mt-4 flex items-center justify-between rounded-xl border border-halo bg-white/[0.03] px-5 py-4">
           <span class="font-display text-xs font-bold tracking-[0.25em] text-dim uppercase">
-            Final score
+            <span data-fr="Score final">Final score</span>
           </span>
           <span class="font-display text-3xl font-black text-starlight">{match.score}</span>
           <span
@@ -222,7 +226,7 @@ const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
               statusStyle,
             ]}
           >
-            {statusLabel}
+            <span data-fr={statusLabelFr}>{statusLabel}</span>
           </span>
         </div>
       )
@@ -231,7 +235,7 @@ const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
     {
       match.maps && match.maps.length > 0 && (
         <div class="mt-4">
-          <p class="text-[9px] font-semibold tracking-[0.25em] text-faint uppercase">Map by map</p>
+          <p class="text-[9px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr="Carte par carte">Map by map</p>
           <div class="mt-2 flex flex-wrap gap-2">
             {match.maps.map((result, mapIndex) => (
               <span
@@ -260,11 +264,11 @@ const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
             aria-label="Countdown to match start"
           >
           {[
-            ["Days", "days"],
-            ["Hours", "hours"],
-            ["Min", "minutes"],
-            ["Sec", "seconds"],
-          ].map(([label, unit]) => (
+            ["Days", "days", "Jours"],
+            ["Hours", "hours", "Heures"],
+            ["Min", "minutes", "Min"],
+            ["Sec", "seconds", "Sec"],
+          ].map(([label, unit, labelFr]) => (
             <div class="rounded-xl border border-halo bg-white/[0.03] px-2 py-3 text-center">
               <span
                 class="font-display block text-xl font-black text-nebula-light tabular-nums"
@@ -272,7 +276,7 @@ const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
               >
                 --
               </span>
-              <span class="mt-0.5 block text-[9px] font-semibold tracking-[0.2em] text-faint uppercase">
+              <span class="mt-0.5 block text-[9px] font-semibold tracking-[0.2em] text-faint uppercase" data-fr={labelFr}>
                 {label}
               </span>
             </div>
@@ -284,7 +288,7 @@ const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
           >
             <span class="size-2 animate-pulse rounded-full bg-emerald-400" aria-hidden="true"></span>
             <span class="font-display text-xs font-bold tracking-[0.2em] text-emerald-300 uppercase">
-              Match started — stream is live
+              <span data-fr="Match commencé — stream en direct">Match started — stream is live</span>
             </span>
           </div>
         </div>
@@ -296,17 +300,49 @@ const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
         href={match.streamUrl}
         class="font-display nebula-glow flex-1 rounded-xl bg-nebula px-5 py-3 text-center text-xs font-bold tracking-[0.2em] text-void uppercase transition hover:brightness-110"
       >
-        {isUpcoming ? "Watch live" : "Watch replay"}
+        {isUpcoming ? <span data-fr="Regarder en direct">Watch live</span> : <span data-fr="Voir le replay">Watch replay</span>}
       </a>
       {divisionSlug && (
         <a
           href={`${import.meta.env.BASE_URL}roster/${divisionSlug}`}
           class="font-display flex-1 rounded-xl border border-halo bg-white/5 px-5 py-3 text-center text-xs font-bold tracking-[0.2em] text-silver uppercase transition hover:border-nebula/40 hover:text-nebula-light"
         >
-          See the roster
+          <span data-fr="Voir le roster">See the roster</span>
         </a>
       )}
     </div>
+
+    {!isUpcoming && (
+      <div class="mt-4 flex items-center justify-center gap-2">
+        <span class="text-[10px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr="Partager :">Share:</span>
+        <a
+          href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Share on X"
+          class="grid size-8 place-items-center rounded-lg border border-halo text-dim transition hover:border-nebula/40 hover:text-starlight"
+        >
+          <svg class="size-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L1.6 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>
+        </a>
+        <a
+          href={`https://wa.me/?text=${encodeURIComponent(`${shareText} — ${import.meta.env.BASE_URL}#matchs`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Share on WhatsApp"
+          class="grid size-8 place-items-center rounded-lg border border-halo text-dim transition hover:border-nebula/40 hover:text-starlight"
+        >
+          <svg class="size-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.9-1.4A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.3 1.3-1.8 1.3-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.2.1.3 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .8-.3 1.6Z"/></svg>
+        </a>
+        <button
+          type="button"
+          data-share-copy={shareText}
+          class="grid size-8 place-items-center rounded-lg border border-halo text-dim transition hover:border-nebula/40 hover:text-starlight"
+          aria-label="Copy link"
+        >
+          <svg class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2M6 8h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/></svg>
+        </button>
+      </div>
+    )}
   </div>
 </dialog>
 
@@ -335,6 +371,14 @@ const teamLogo = `${import.meta.env.BASE_URL}logo-wna.png`;
       });
     }
   }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-share-copy]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const url = `${window.location.origin}${window.location.pathname}#matchs`;
+      void navigator.clipboard?.writeText(`${btn.dataset.shareCopy} — ${url}`);
+      btn.setAttribute("aria-label", "Copied!");
+    });
+  });
 
   updateCountdowns();
   setInterval(updateCountdowns, 1_000);

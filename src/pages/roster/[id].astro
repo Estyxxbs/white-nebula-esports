@@ -37,7 +37,7 @@ const divisionMatches = [...upcomingMatches, ...recentResults].filter(
         <svg class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6-6-6 6-6"></path>
         </svg>
-        All rosters
+        <span data-fr="Tous les rosters">All rosters</span>
       </a>
 
       <p class="eyebrow mt-8">Division</p>
@@ -49,8 +49,8 @@ const divisionMatches = [...upcomingMatches, ...recentResults].filter(
       <p class="mt-4 max-w-xl text-sm leading-relaxed text-dim">
         {
           division.players.length > 0
-            ? `${division.players.length} players competing under the White Nebula flag.`
-            : "The line-up for this division will be announced soon. Stay tuned."
+            ? <span data-fr={`${division.players.length} joueurs concourent sous le drapeau White Nebula.`}>{division.players.length} players competing under the White Nebula flag.</span>
+            : <span data-fr="La line-up de cette division sera annonc\u00e9e bient\u00f4t. Reste \u00e0 l'\u00e9coute.">The line-up for this division will be announced soon. Stay tuned.</span>
         }
       </p>
     </div>
@@ -63,6 +63,8 @@ const divisionMatches = [...upcomingMatches, ...recentResults].filter(
         step="The players"
         title="The roster."
         subtitle="Click a player to open their full profile."
+        titleFr="Le roster."
+        subtitleFr="Clique sur un joueur pour ouvrir son profil complet."
       />
       <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {
@@ -74,10 +76,10 @@ const divisionMatches = [...upcomingMatches, ...recentResults].filter(
                     <path stroke-linecap="round" d="M12 5v14m-7-7h14"></path>
                   </svg>
                 </span>
-                <p class="font-display mt-4 text-sm font-bold tracking-[0.25em] text-starlight uppercase">
+                <p class="font-display mt-4 text-sm font-bold tracking-[0.25em] text-starlight uppercase" data-fr="Annonce du roster bient\u00f4t disponible">
                   Roster announcement coming soon
                 </p>
-                <p class="mt-2 text-xs text-dim">
+                <p class="mt-2 text-xs text-dim" data-fr={`La line-up ${division.name} sera r\u00e9v\u00e9l\u00e9e ici. Reste \u00e0 l'\u00e9coute.`}>
                   The {division.name} line-up will be revealed here. Stay tuned.
                 </p>
               </div>
@@ -100,6 +102,8 @@ const divisionMatches = [...upcomingMatches, ...recentResults].filter(
             step="Matchday"
             title="This division's schedule."
             subtitle="Upcoming matches and recent results for this roster."
+            titleFr="Le programme de la division."
+            subtitleFr="Prochains matchs et derniers r\u00e9sultats de ce roster."
           />
           <div class="mt-10 space-y-3">
             {divisionMatches.map((match) => (
@@ -119,15 +123,16 @@ const divisionMatches = [...upcomingMatches, ...recentResults].filter(
     >
     </div>
     <div class="relative mx-auto max-w-6xl px-6 py-20 text-center">
-      <h2 class="font-display text-3xl font-black tracking-wide text-starlight uppercase sm:text-4xl">
+      <h2 class="font-display text-3xl font-black tracking-wide text-starlight uppercase sm:text-4xl" data-fr="Tu penses avoir ta place ici ?">
         Think you belong <span class="text-nebula">here?</span>
       </h2>
-      <p class="mx-auto mt-4 max-w-md text-sm leading-relaxed text-dim">
+      <p class="mx-auto mt-4 max-w-md text-sm leading-relaxed text-dim" data-fr="Les essais de cette division ouvrent r\u00e9guli\u00e8rement. Montre-nous ce que tu vaux.">
         Tryouts for this division open regularly. Show us what you've got.
       </p>
       <a
-        href={`${import.meta.env.BASE_URL}#contact`}
+        href={`${import.meta.env.BASE_URL}tryouts?roster=${division.id}`}
         class="nebula-glow font-display mt-8 inline-block rounded-xl bg-nebula px-8 py-3.5 text-sm font-bold tracking-[0.25em] text-void uppercase transition hover:brightness-110"
+        data-fr="Postuler aux essais"
       >
         Apply for tryouts
       </a>

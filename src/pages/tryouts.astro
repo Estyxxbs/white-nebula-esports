@@ -1,0 +1,254 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { team, divisions } from "../data/team";
+
+const rosterParam = Astro.url.searchParams.get("roster") ?? "";
+---
+
+<BaseLayout
+  title="Tryouts — White Nebula Esports"
+  description="Apply for White Nebula Esports tryouts. Show us your pseudo, main brawlers, trophies and availability — join the Nebula."
+>
+  <section class="relative overflow-hidden">
+    <div
+      class="animate-drift pointer-events-none absolute top-[-30%] left-1/2 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-[#3d528f]/25 blur-[130px]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="relative mx-auto max-w-4xl px-6 pt-40 pb-12 text-center">
+      <a
+        href={`${import.meta.env.BASE_URL}#roster`}
+        class="font-display inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-dim uppercase transition-colors hover:text-nebula-light"
+      >
+        <svg class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6-6-6 6-6"></path>
+        </svg>
+        <span data-fr="Tous les rosters">All rosters</span>
+      </a>
+      <p class="eyebrow mt-8" data-fr="Essais ouverts">Tryouts open</p>
+      <h1
+        class="font-display text-glow mt-4 text-5xl font-black tracking-wide text-starlight uppercase sm:text-6xl"
+        data-fr="Rejoins la Nebula."
+      >
+        Join the Nebula.
+      </h1>
+      <p class="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-dim" data-fr="Remplis le formulaire ci-dessous : ta candidature arrive directement dans la boîte mail du staff. Réponse sous 48-72h.">
+        Fill in the form below: your application lands directly in the staff mailbox. We answer within 48-72h.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-halo">
+    <div class="mx-auto max-w-3xl px-6 py-16">
+      <form
+        id="tryout-form"
+        data-email={team.email}
+        data-web3forms-key={team.web3formsKey}
+        class="glass nebula-glow rounded-3xl p-8 sm:p-10"
+      >
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="tf-pseudo" class="font-display block text-[11px] font-bold tracking-[0.25em] text-faint uppercase" data-fr="Pseudo en jeu">
+              In-game pseudo
+            </label>
+            <input
+              id="tf-pseudo"
+              name="pseudo"
+              type="text"
+              required
+              placeholder="Marcito"
+              class="mt-2 w-full rounded-xl border border-halo bg-white/5 px-4 py-3 text-sm text-starlight placeholder:text-faint/60 outline-none transition focus:border-nebula/60"
+            />
+          </div>
+          <div>
+            <label for="tf-age" class="font-display block text-[11px] font-bold tracking-[0.25em] text-faint uppercase" data-fr="Âge">
+              Age
+            </label>
+            <input
+              id="tf-age"
+              name="age"
+              type="number"
+              min="10"
+              max="99"
+              required
+              placeholder="16"
+              class="mt-2 w-full rounded-xl border border-halo bg-white/5 px-4 py-3 text-sm text-starlight placeholder:text-faint/60 outline-none transition focus:border-nebula/60"
+            />
+          </div>
+          <div>
+            <label for="tf-brawlers" class="font-display block text-[11px] font-bold tracking-[0.25em] text-faint uppercase" data-fr="Brawlers principaux">
+              Main brawlers
+            </label>
+            <input
+              id="tf-brawlers"
+              name="brawlers"
+              type="text"
+              required
+              placeholder="Kenji, Spike, Gene..."
+              class="mt-2 w-full rounded-xl border border-halo bg-white/5 px-4 py-3 text-sm text-starlight placeholder:text-faint/60 outline-none transition focus:border-nebula/60"
+            />
+          </div>
+          <div>
+            <label for="tf-trophies" class="font-display block text-[11px] font-bold tracking-[0.25em] text-faint uppercase" data-fr="Trophées (total)">
+              Trophies (total)
+            </label>
+            <input
+              id="tf-trophies"
+              name="trophies"
+              type="number"
+              min="0"
+              required
+              placeholder="50000"
+              class="mt-2 w-full rounded-xl border border-halo bg-white/5 px-4 py-3 text-sm text-starlight placeholder:text-faint/60 outline-none transition focus:border-nebula/60"
+            />
+          </div>
+          <div>
+            <label for="tf-availability" class="font-display block text-[11px] font-bold tracking-[0.25em] text-faint uppercase" data-fr="Disponibilités / semaine">
+              Availability / week
+            </label>
+            <input
+              id="tf-availability"
+              name="availability"
+              type="text"
+              required
+              placeholder="10-15h"
+              class="mt-2 w-full rounded-xl border border-halo bg-white/5 px-4 py-3 text-sm text-starlight placeholder:text-faint/60 outline-none transition focus:border-nebula/60"
+            />
+          </div>
+          <div>
+            <label for="tf-roster" class="font-display block text-[11px] font-bold tracking-[0.25em] text-faint uppercase" data-fr="Roster visé">
+              Target roster
+            </label>
+            <select
+              id="tf-roster"
+              name="roster"
+              class="mt-2 w-full rounded-xl border border-halo bg-white/5 px-4 py-3 text-sm text-starlight outline-none transition focus:border-nebula/60"
+            >
+              {divisions.map((division) => (
+                <option value={division.id} selected={division.id === rosterParam}>
+                  {division.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <div class="mt-5">
+          <label for="tf-message" class="font-display block text-[11px] font-bold tracking-[0.25em] text-faint uppercase" data-fr="Parle-nous de toi (palmarès, expériences, objectifs)">
+            Tell us about yourself (achievements, experience, goals)
+          </label>
+          <textarea
+            id="tf-message"
+            name="message"
+            rows="5"
+            required
+            class="mt-2 w-full rounded-xl border border-halo bg-white/5 px-4 py-3 text-sm text-starlight placeholder:text-faint/60 outline-none transition focus:border-nebula/60"
+          ></textarea>
+        </div>
+        <button
+          type="submit"
+          class="nebula-glow font-display mt-8 w-full rounded-xl bg-nebula px-10 py-4 text-sm font-bold tracking-[0.25em] text-void uppercase transition hover:brightness-110 disabled:opacity-60"
+          data-fr="Envoyer ma candidature"
+        >
+          Send my application
+        </button>
+        <p id="tf-status" class="mt-4 hidden text-center text-xs font-semibold text-nebula-light"></p>
+        <p class="mt-4 text-center text-xs text-faint" data-fr="Ouvre ton application mail avec le message pré-rempli (jusqu'à activation de l'envoi direct).">
+          Opens your mail app with the message pre-filled (until direct sending is activated).
+        </p>
+      </form>
+
+      <div class="mt-10 grid gap-4 sm:grid-cols-3">
+        <div class="glass p-6 text-center">
+          <p class="font-display text-2xl font-black text-nebula-light">14+</p>
+          <p class="mt-1 text-[10px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr="Âge minimum">Minimum age</p>
+        </div>
+        <div class="glass p-6 text-center">
+          <p class="font-display text-2xl font-black text-nebula-light">10h</p>
+          <p class="mt-1 text-[10px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr="Par semaine minimum">Per week minimum</p>
+        </div>
+        <div class="glass p-6 text-center">
+          <p class="font-display text-2xl font-black text-nebula-light">48-72h</p>
+          <p class="mt-1 text-[10px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr="Délai de réponse">Response time</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById("tryout-form") as HTMLFormElement | null;
+    const status = document.getElementById("tf-status");
+
+    function showStatus(textFr: string, textEn: string, isError = false) {
+      if (!status) return;
+      status.textContent = document.documentElement.lang === "fr" ? textFr : textEn;
+      status.classList.remove("hidden");
+      status.classList.toggle("text-red-300", isError);
+      status.classList.toggle("text-nebula-light", !isError);
+    }
+
+    form?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const get = (id: string) =>
+        (document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null)?.value.trim() ?? "";
+      const pseudo = get("tf-pseudo") || "Anonymous";
+      const age = get("tf-age");
+      const brawlers = get("tf-brawlers");
+      const trophies = get("tf-trophies");
+      const availability = get("tf-availability");
+      const rosterSelect = document.getElementById("tf-roster") as HTMLSelectElement | null;
+      const roster = rosterSelect?.selectedOptions[0]?.textContent ?? "Unknown roster";
+      const message = get("tf-message");
+
+      const fullMessage = [
+        `Roster: ${roster}`,
+        `Pseudo: ${pseudo}`,
+        `Age: ${age}`,
+        `Main brawlers: ${brawlers}`,
+        `Trophies: ${trophies}`,
+        `Availability: ${availability}/week`,
+        "",
+        message,
+      ].join("\n");
+
+      const key = form.dataset.web3formsKey ?? "";
+      const submitBtn = form.querySelector<HTMLButtonElement>("button[type=submit]");
+
+      if (!key) {
+        const email = form.dataset.email ?? "";
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent(`[WNA] Tryout — ${pseudo} (${roster})`)}&body=${encodeURIComponent(fullMessage)}`;
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: key,
+            subject: `[WNA] Tryout — ${pseudo} (${roster})`,
+            from_name: `${pseudo} (tryouts White Nebula)`,
+            message: fullMessage,
+          }),
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error("send failed");
+        showStatus(
+          "Candidature envoyée — le staff te répond sous 48-72h. Bonne chance !",
+          "Application sent — the staff will answer within 48-72h. Good luck!",
+        );
+        form.reset();
+      } catch {
+        showStatus(
+          "Envoi direct impossible — ton application mail s'ouvre avec la candidature pré-remplie.",
+          "Direct send failed — your mail app opens with the application pre-filled.",
+          true,
+        );
+        const email = form.dataset.email ?? "";
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent(`[WNA] Tryout — ${pseudo} (${roster})`)}&body=${encodeURIComponent(fullMessage)}`;
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  </script>
+</BaseLayout>
