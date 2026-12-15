@@ -577,3 +577,70 @@ export const marqueeWords = [
   "Ready For 2027",
   "True Level",
 ];
+
+export type SponsorTier = {
+  name: string;
+  price: string;
+  period: string;
+  periodFr: string;
+  featured?: boolean;
+  badge?: string;
+  badgeFr?: string;
+  perks: { en: string; fr: string }[];
+};
+
+export const sponsorTiers: SponsorTier[] = [
+  {
+    name: "Nebula Supporter",
+    price: "5 €",
+    period: "/ month",
+    periodFr: "/ mois",
+    perks: [
+      { en: "Logo on the official website", fr: "Logo sur le site officiel" },
+      { en: "1 social media shout-out per month", fr: "1 mention par mois sur nos réseaux" },
+      { en: "Your logo in our YouTube descriptions", fr: "Ton logo dans les descriptions YouTube" },
+      { en: "Partner role on our Discord", fr: "Rôle partenaire sur notre Discord" },
+    ],
+  },
+  {
+    name: "Nebula Partner",
+    price: "15 €",
+    period: "/ month",
+    periodFr: "/ mois",
+    featured: true,
+    badge: "Most popular",
+    badgeFr: "Le plus choisi",
+    perks: [
+      { en: "Everything in Supporter", fr: "Tout le pack Supporter" },
+      { en: "4 social media mentions per month", fr: "4 mentions par mois sur nos réseaux" },
+      { en: "Logo on match video thumbnails", fr: "Logo sur les miniatures des matchs" },
+      { en: "Logo on the official jersey", fr: "Logo sur le maillot officiel" },
+      { en: "Mention during live matches", fr: "Mention pendant les lives des matchs" },
+    ],
+  },
+  {
+    name: "Main Partner",
+    price: "40 €",
+    period: "/ month",
+    periodFr: "/ mois",
+    perks: [
+      { en: "Everything in Partner", fr: "Tout le pack Partenaire" },
+      { en: "Premium jersey placement (back)", fr: "Emplacement premium sur le maillot (dos)" },
+      { en: "Logo featured on the homepage", fr: "Logo mis en avant en page d'accueil" },
+      { en: "1 dedicated video per month", fr: "1 vidéo dédiée par mois" },
+      { en: "Monthly merch gift", fr: "Cadeau boutique chaque mois" },
+    ],
+  },
+];
+
+// Sponsoring — note Title Sponsor + options à l'unité (affichées sous la grille)
+export const sponsorNotes = {
+  titleEn:
+    "Title sponsor — from 100 €/month: play as '{Brand} x White Nebula' with full co-branding. Contact us for a custom deal.",
+  titleFr:
+    "Title sponsor — à partir de 100 €/mois : jouez sous le nom « {Marque} x White Nebula », co-branding complet. Contacte-nous pour une offre sur mesure.",
+  unitEn:
+    "One-off options: dedicated video 15 € · jersey logo (season) 50 € · TikTok post 10 € · annual plans: 2 months free.",
+  unitFr:
+    "Options à l'unité : vidéo dédiée 15 € · logo maillot (saison) 50 € · post TikTok 10 € · formules annuelles : 2 mois offerts.",
+};
