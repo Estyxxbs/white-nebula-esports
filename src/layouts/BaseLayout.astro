@@ -5,9 +5,14 @@ import Footer from "../components/Footer.astro";
 import Starfield from "../components/Starfield.astro";
 import UiSounds from "../components/UiSounds.astro";
 import { team } from "../data/team";
-import { team } from "../data/team";
+import IntroScreen from "../components/IntroScreen.astro";
 
 const siteUrl = `https://estyxxbs.github.io${import.meta.env.BASE_URL}`;
+
+// L'intro cinematique ne se joue que sur la page d'accueil.
+const normPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const normBase = (import.meta.env.BASE_URL.replace(/\/+$/, "")) || "/";
+const isHome = normPath === normBase;
 ---
 
 <!doctype html>
@@ -39,6 +44,7 @@ const siteUrl = `https://estyxxbs.github.io${import.meta.env.BASE_URL}`;
   <body class="min-h-screen overflow-x-hidden">
     <Starfield />
     <UiSounds />
+    {isHome && <IntroScreen introAudioUrl={team.introAudioUrl} introImage={team.introImage} />}
     <Header />
     <main>
       <slot />
