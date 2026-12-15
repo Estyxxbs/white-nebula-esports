@@ -16,7 +16,6 @@ import {
   president,
   vicePresident,
   foundationDate,
-  upcomingMatches,
   recentResults,
   products,
   socials,
@@ -369,30 +368,24 @@ const others = products.filter((product) => product !== featured);
     <div class="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
         step="06 / Matchday"
-        title="The schedule."
-        subtitle="Key battles, key results. Click any match to open the full details. All matches are streamed live."
+        title="The results."
+        subtitle="Our latest battles. Click any match to open the full details."
       />
-      <div class="mt-12 grid gap-10 lg:grid-cols-2">
-        <div class="space-y-3">
-          <h3 class="font-display flex items-center gap-3 text-lg font-bold tracking-[0.2em] text-starlight uppercase">
-            <span class="size-2 animate-pulse rounded-full bg-nebula" aria-hidden="true"></span>
-            Upcoming matches
-          </h3>
-          {upcomingMatches.map((match, index) => (
-            <MatchRow match={match} featured={index === 0} />
-          ))}
-        </div>
-        <div class="space-y-3">
-          <h3 class="font-display text-lg font-bold tracking-[0.2em] text-dim uppercase">
-            Recent results
-          </h3>
-          {recentResults.map((match) => (
-            <MatchRow match={match} />
-          ))}
-          <p class="pt-2 text-xs text-faint">
-            Full history and live streams available on our channels.
-          </p>
-        </div>
+      <div class="mt-12 space-y-3">
+        {recentResults.map((match) => (
+          <MatchRow match={match} />
+        ))}
+      </div>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="https://www.youtube.com/@WNAesportbs"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nebula-glow font-display rounded-xl bg-nebula px-10 py-4 text-sm font-bold tracking-[0.25em] text-void uppercase transition hover:brightness-110"
+        >
+          See the last matches
+        </a>
+        <span class="text-xs text-faint">Full match history and live streams on our channels.</span>
       </div>
     </div>
   </section>
