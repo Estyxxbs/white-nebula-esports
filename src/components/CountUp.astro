@@ -3,10 +3,11 @@ interface Props {
   value: number | null;
   suffix?: string;
   label: string;
+  labelFr?: string;
   duration?: number;
 }
 
-const { value, suffix = "", label, duration = 1600 } = Astro.props;
+const { value, suffix = "", label, labelFr, duration = 1600 } = Astro.props;
 ---
 
 <div class="glass glass-hover p-8 text-center">
@@ -22,5 +23,5 @@ const { value, suffix = "", label, duration = 1600 } = Astro.props;
     }
     <span class="text-nebula">{suffix}</span>
   </dd>
-  <dt class="mt-2 text-[11px] font-semibold tracking-[0.25em] text-faint uppercase">{label}</dt>
+  <dt class="mt-2 text-[11px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr={labelFr}>{label}</dt>
 </div>

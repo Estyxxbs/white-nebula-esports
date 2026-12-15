@@ -1,6 +1,19 @@
 ---
-import { team, nav } from "../data/team";
+import { team, nav, socials } from "../data/team";
 import AmbientAudio from "./AmbientAudio.astro";
+import SocialIcon from "./SocialIcon.astro";
+import LangToggle from "./LangToggle.astro";
+import LiveNow from "./LiveNow.astro";
+
+const navFr: Record<string, string> = {
+  Home: "Accueil",
+  Roster: "Roster",
+  Matchs: "Matchs",
+  Staff: "Staff",
+  Shop: "Boutique",
+  Socials: "Réseaux",
+  Contact: "Contact",
+};
 ---
 
 <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -28,6 +41,7 @@ import AmbientAudio from "./AmbientAudio.astro";
             <a
               href={`${import.meta.env.BASE_URL}${link.href}`}
               class="font-display rounded-lg px-3 py-2 text-sm font-semibold tracking-[0.14em] text-dim uppercase transition-colors hover:text-starlight"
+              data-fr={navFr[link.label]}
             >
               {link.label}
             </a>
@@ -36,10 +50,26 @@ import AmbientAudio from "./AmbientAudio.astro";
       </nav>
 
       <div class="flex items-center gap-2">
+        <div class="hidden items-center gap-1 xl:flex">
+          {socials.map((social) => (
+            <a
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.name}
+              class="grid size-9 place-items-center rounded-lg text-dim transition-colors hover:bg-white/5 hover:text-starlight"
+            >
+              <SocialIcon icon={social.icon} class="size-4" />
+            </a>
+          ))}
+        </div>
+        <LiveNow />
+        <LangToggle />
         <AmbientAudio />
         <a
           href={`${import.meta.env.BASE_URL}#contact`}
           class="nebula-glow font-display hidden rounded-xl bg-nebula px-5 py-2.5 text-sm font-bold tracking-[0.14em] text-void uppercase transition hover:brightness-110 lg:block"
+          data-fr="Rejoins-nous"
         >
           Join us
         </a>
@@ -62,6 +92,7 @@ import AmbientAudio from "./AmbientAudio.astro";
           <a
             href={`${import.meta.env.BASE_URL}${link.href}`}
             class="font-display rounded-lg px-4 py-2.5 text-sm font-semibold tracking-[0.14em] text-silver uppercase transition-colors hover:bg-white/5 hover:text-starlight"
+            data-fr={navFr[link.label]}
           >
             {link.label}
           </a>

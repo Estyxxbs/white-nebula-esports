@@ -35,7 +35,7 @@ export const team = {
   slogan: "One team. One vision. Infinite possibilities.",
   description:
     "White Nebula Esport is a competitive organization dedicated to talent development, performance, and building a strong and united community. Welcome to White Nebula Esports official website.",
-  email: "contact@whitenebula.gg",
+  email: "contact.whitenebula.esports@gmail.com",
 };
 
 export const nav = [
@@ -384,7 +384,108 @@ export const staff: StaffMember[] = [
   },
 ];
 
-export const values = ["Passion", "Ambition", "Community"];
+export const values = [
+  { en: "Passion", fr: "Passion" },
+  { en: "Ambition", fr: "Ambition" },
+  { en: "Community", fr: "Communauté" },
+];
+
+export type Achievement = { year: string; title: string; description: string; titleFr?: string; descriptionFr?: string };
+
+export const achievements: Achievement[] = [
+  {
+    year: "2026",
+    title: "Organization founded",
+    titleFr: "Création de l'organisation",
+    description:
+      "White Nebula Esports is born with one ambition: reach the highest level of Brawl Stars competition.",
+    descriptionFr:
+      "White Nebula Esports naît avec un seul objectif : atteindre le plus haut niveau de la compétition Brawl Stars.",
+  },
+  {
+    year: "2026",
+    title: "First EMEA roster",
+    titleFr: "Premier roster EMEA",
+    description:
+      "Marcito, Jatui0p and PAL PIZO become the first competitive line-up under the WNA flag.",
+    descriptionFr:
+      "Marcito, Jatui0p et PAL PIZO deviennent la première line-up compétitive sous le drapeau WNA.",
+  },
+  {
+    year: "2026",
+    title: "6 rosters & growing",
+    titleFr: "6 rosters et ça continue",
+    description:
+      "The organization expands with Talents, Hope, Development and Academy divisions to grow every talent.",
+    descriptionFr:
+      "L'organisation s'agrandit avec les divisions Talents, Hope, Development et Academy pour faire grandir chaque talent.",
+  },
+  {
+    year: "2027",
+    title: "Goal — MQ Final",
+    titleFr: "Objectif — Finale MQ",
+    description:
+      "The CEO objective: qualify for the Monthly Finals 2027. The road starts here.",
+    descriptionFr:
+      "L'objectif du CEO : se qualifier pour la Monthly Finals 2027. La route commence ici.",
+  },
+];
+
+export type MediaItem = { title: string; tag: string; gradient: string; photo?: string };
+
+export const gallery: MediaItem[] = [
+  { title: "Roster reveal", tag: "Announcement", gradient: "from-[#141d3a] via-[#0d1226] to-void" },
+  { title: "Tournament day", tag: "Competition", gradient: "from-[#101a38] via-[#0b1024] to-void" },
+  { title: "Scrims night", tag: "Practice", gradient: "from-[#1a1638] via-[#0d0f26] to-void" },
+  { title: "Behind the scenes", tag: "Lifestyle", gradient: "from-[#0f1d33] via-[#0b1220] to-void" },
+  { title: "Community event", tag: "Community", gradient: "from-[#181d3f] via-[#0c1024] to-void" },
+  { title: "Watch party", tag: "Streaming", gradient: "from-[#131c3c] via-[#0c1226] to-void" },
+];
+
+export type FaqItem = { question: string; answer: string; questionFr?: string; answerFr?: string };
+
+export const faq: FaqItem[] = [
+  {
+    question: "How can I join White Nebula?",
+    questionFr: "Comment rejoindre White Nebula ?",
+    answer:
+      "Tryouts open regularly for every division. Contact us through the form below or on Discord with your pseudo, main brawlers, trophies and availability.",
+    answerFr:
+      "Des essais sont ouverts régulièrement pour chaque division. Contacte-nous via le formulaire ci-dessous ou sur Discord avec ton pseudo, tes brawlers principaux, tes trophées et tes disponibilités.",
+  },
+  {
+    question: "Is there a minimum age?",
+    questionFr: "Y a-t-il un âge minimum ?",
+    answer:
+      "We accept players from 14 years old. Younger talents with an exceptional level can be reviewed case by case.",
+    answerFr:
+      "Nous acceptons les joueurs à partir de 14 ans. Les jeunes talents de niveau exceptionnel peuvent être étudiés au cas par cas.",
+  },
+  {
+    question: "Which platform do you play on?",
+    questionFr: "Sur quelle plateforme jouez-vous ?",
+    answer:
+      "We compete on mobile (Brawl Stars). A stable connection and a second device are recommended for official matches.",
+    answerFr:
+      "Nous jouons sur mobile (Brawl Stars). Une connexion stable et un second appareil sont recommandés pour les matchs officiels.",
+  },
+  {
+    question: "How much time do I need?",
+    questionFr: "Combien de temps faut-il ?",
+    answer:
+      "Minimum 10 hours per week including scrims, ranked and tournament blocks. Consistency matters more than volume.",
+    answerFr:
+      "Minimum 10 heures par semaine incluant scrims, classé et blocs tournois. La régularité compte plus que le volume.",
+  },
+  {
+    question: "Can I join the staff?",
+    questionFr: "Puis-je rejoindre le staff ?",
+    answer:
+      "Yes — coaches, analysts, video editors and community managers are welcome. Send us a message with your experience.",
+    answerFr:
+      "Oui — coachs, analystes, monteurs vidéo et community managers sont les bienvenus. Envoie-nous un message avec ton expérience.",
+  },
+];
 
 export const foundationDate = "2026-09-30";
 

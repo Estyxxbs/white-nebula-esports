@@ -1,0 +1,40 @@
+---
+---
+<a
+  id="live-badge"
+  href="https://www.youtube.com/@WNAesportbs"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="hidden items-center gap-2 rounded-lg border border-red-400/40 bg-red-400/10 px-3 py-2 text-[11px] font-bold tracking-[0.15em] text-red-300 uppercase transition hover:bg-red-400/20"
+  aria-label="WNA is live on YouTube — watch now"
+>
+  <span class="relative flex size-2" aria-hidden="true">
+    <span class="absolute inline-flex size-full animate-ping rounded-full bg-red-400 opacity-75"></span>
+    <span class="relative inline-flex size-2 rounded-full bg-red-500"></span>
+  </span>
+  Live
+</a>
+
+<script>
+  const CHANNEL_URL = "https://www.youtube.com/@WNAesportbs";
+  const PROXY = `https://api.allorigins.win/raw?url=${encodeURIComponent(CHANNEL_URL)}`;
+  const badge = document.getElementById("live-badge");
+
+  async function checkLive() {
+    try {
+      const res = await fetch(PROXY, { signal: AbortSignal.timeout(12_000) });
+      if (!res.ok) return;
+      const html = await res.text();
+      const isLive =
+        html.includes("activeLiveNowViewRenderer") ||
+        html.includes('"label":"Live now"') ||
+        html.includes('"label":"LIVE"');
+      if (isLive) badge?.classList.replace("hidden", "flex");
+    } catch {
+      /* network or proxy unavailable — badge stays hidden */
+    }
+  }
+
+  checkLive();
+  setInterval(checkLive, 5 * 60_000);
+</script>
