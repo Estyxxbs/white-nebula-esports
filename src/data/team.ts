@@ -47,13 +47,6 @@ export const team = {
   // Compteur de visites GoatCounter (https://www.goatcounter.com, gratuit sans cookies).
   // Crée un compte, note le sous-domaine (ex: "wna" pour wna.goatcounter.com) et colle-le ici.
   goatcounterCode: "",
-  // AUDIO DE L'INTRO : colle ici le chemin de ton fichier audio (ex: "intro/wna-intro.mp3")
-  // apres l'avoir depose dans le dossier public/ (public/intro/wna-intro.mp3).
-  // Tant que c'est vide, l'intro reste silencieuse.
-  introAudioUrl: "",
-  // PHOTO DE JOUEURS POUR L'INTRO : chemin vers une image dans public/ (ex: "intro/players.jpg").
-  // Tant que c'est vide, l'intro affiche uniquement le logo + la nebuleuse.
-  introImage: "",
 };
 
 export const nav = [
