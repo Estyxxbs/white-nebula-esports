@@ -1,0 +1,38 @@
+---
+---
+
+<button
+  id="lang-toggle"
+  type="button"
+  class="font-display glass rounded-lg px-3 py-2 text-[11px] font-bold tracking-[0.2em] text-silver uppercase transition hover:text-starlight"
+  aria-label="Passer en français"
+>
+  FR
+</button>
+
+<script>
+  const btn = document.getElementById("lang-toggle");
+  const nodes = document.querySelectorAll<HTMLElement>("[data-fr]");
+  const stored = localStorage.getItem("wna-lang");
+  let lang: "en" | "fr" = stored === "fr" ? "fr" : "en";
+
+  function apply() {
+    nodes.forEach((el) => {
+      if (!el.dataset.en) el.dataset.en = el.textContent ?? "";
+      el.textContent = lang === "fr" ? (el.dataset.fr ?? el.dataset.en) : el.dataset.en;
+    });
+    if (btn) {
+      btn.textContent = lang === "fr" ? "EN" : "FR";
+      btn.setAttribute("aria-label", lang === "fr" ? "Switch to English" : "Passer en français");
+    }
+    document.documentElement.lang = lang;
+  }
+
+  btn?.addEventListener("click", () => {
+    lang = lang === "fr" ? "en" : "fr";
+    localStorage.setItem("wna-lang", lang);
+    apply();
+  });
+
+  if (lang === "fr") apply();
+</script>

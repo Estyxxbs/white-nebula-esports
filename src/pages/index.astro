@@ -1,0 +1,945 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import PersonCard from "../components/PersonCard.astro";
+import ProductCard from "../components/ProductCard.astro";
+import SocialCard from "../components/SocialCard.astro";
+import CountUp from "../components/CountUp.astro";
+import CountUpScript from "../components/CountUpScript.astro";
+import Marquee from "../components/Marquee.astro";
+import MatchRow from "../components/MatchRow.astro";
+import LatestVideos from "../components/LatestVideos.astro";
+import DiscordWidget from "../components/DiscordWidget.astro";
+import { sponsorTiers, sponsorNotes } from "../data/team";
+import {
+  team,
+  divisions,
+  staff,
+  values,
+  achievements,
+  gallery,
+  faq,
+  president,
+  vicePresident,
+  foundationDate,
+  recentResults,
+  products,
+  socials,
+  partners,
+} from "../data/team";
+
+const totalPlayers = divisions.reduce((count, division) => count + division.players.length, 0);
+const heroCounters = [
+  { value: totalPlayers as number | null, label: "Players", fr: "Joueurs" },
+  { value: staff.length, label: "Staff", fr: "Staff" },
+  { value: divisions.length, label: "Rosters", fr: "Rosters" },
+  { value: null, label: "Ambition", fr: "Ambition" },
+];
+const statistics = [
+  { value: totalPlayers as number | null, suffix: "", label: "Competitive players", labelFr: "Joueurs compétitifs" },
+  { value: staff.length, suffix: "", label: "Staff members", labelFr: "Membres du staff" },
+  { value: divisions.length, suffix: "", label: "Active rosters", labelFr: "Rosters actifs" },
+  { value: 200, suffix: "+", label: "Community", labelFr: "Communauté" },
+  { value: null, suffix: "", label: "Ambitions", labelFr: "Ambitions" },
+];
+
+const daysAlive = Math.max(
+  0,
+  Math.floor((Date.now() - new Date(`${foundationDate}T00:00:00`).getTime()) / 86_400_000),
+);
+
+const rosterSubFr = `${divisions.length} rosters, ${totalPlayers} joueurs. Découvre les compétiteurs qui représentent White Nebula.`;
+
+const featured = products.find((product) => product.featured) ?? products[0];
+const others = products.filter((product) => product !== featured);
+---
+
+<BaseLayout title={team.tagline}>
+  <!-- HERO -->
+  <section id="home" class="relative flex min-h-screen items-center overflow-hidden">
+    <div
+      class="animate-drift pointer-events-none absolute top-[-20%] left-1/2 h-[34rem] w-[52rem] -translate-x-1/2 rounded-full bg-[#3d528f]/25 blur-[140px]"
+      aria-hidden="true"
+    >
+    </div>
+    <div
+      class="pointer-events-none absolute right-[-10%] bottom-[-10%] size-[26rem] rounded-full bg-quasar/10 blur-[120px]"
+      aria-hidden="true"
+    >
+    </div>
+    <img
+      src={`${import.meta.env.BASE_URL}logo-wna.png`}
+      alt=""
+      aria-hidden="true"
+      class="animate-drift pointer-events-none absolute top-1/2 left-1/2 w-[44rem] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-[0.14] sm:w-[54rem]"
+      loading="eager"
+    />
+
+    <div class="relative z-10 mx-auto w-full max-w-6xl px-6 pt-36 pb-24 text-center">
+      <p class="eyebrow !text-nebula-light/80" data-fr="Organisation esport professionnelle">Professional esports organization</p>
+      <h1
+        class="font-display text-glow mt-6 text-7xl leading-[0.95] font-black tracking-wide text-starlight uppercase sm:text-8xl lg:text-9xl"
+      >
+        White<br />
+        <span class="bg-gradient-to-r from-nebula via-nebula-light to-comet bg-clip-text text-transparent">
+          Nebula
+        </span>
+      </h1>
+      <p
+        class="font-display mx-auto mt-6 max-w-xl text-sm font-semibold tracking-[0.3em] text-dim uppercase"
+        data-fr="Une équipe. Une vision. Des possibilités infinies."
+      >
+        {team.slogan}
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="#roster"
+          class="nebula-glow font-display rounded-xl bg-nebula px-8 py-3.5 text-sm font-bold tracking-[0.2em] text-void uppercase transition hover:brightness-110"
+          data-fr="Découvre nos équipes"
+        >
+          Discover our teams
+        </a>
+        <a
+          href="#contact"
+          class="font-display glass rounded-xl px-8 py-3.5 text-sm font-bold tracking-[0.2em] text-starlight uppercase transition hover:border-nebula/40"
+          data-fr="Nous contacter"
+        >
+          Get in touch
+        </a>
+      </div>
+
+      <dl class="mx-auto mt-20 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
+        {
+          heroCounters.map((counter) => (
+            <div class="glass px-4 py-6">
+              <dd class="font-display text-4xl font-black text-nebula-light" aria-label={counter.value === null ? "Infinite" : String(counter.value)}>
+                {counter.value === null ? (
+                  <span class="bg-gradient-to-r from-nebula to-comet bg-clip-text text-transparent">∞</span>
+                ) : (
+                  <span data-count={counter.value} data-duration="1800" class="tabular-nums">0</span>
+                )}
+              </dd>
+              <dt class="mt-1 text-[11px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr={counter.fr}>
+                {counter.label}
+              </dt>
+            </div>
+          ))
+        }
+      </dl>
+
+      <p class="mt-16 text-[10px] font-semibold tracking-[0.4em] text-faint uppercase" data-fr="Fais défiler pour explorer">
+        Scroll to explore
+      </p>
+    </div>
+  </section>
+
+  <Marquee />
+
+  <!-- ABOUT -->
+  <section id="about" data-reveal class="scroll-mt-28">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <div class="grid items-center gap-14 lg:grid-cols-2">
+        <div>
+          <SectionHeading step="01 / Who we are" title="Our identity." subtitle="A vision beyond limits." 
+        titleFr="Notre identité."
+        subtitleFr="Une vision au-delà des limites."
+      />
+          <p class="font-display mt-10 text-3xl leading-tight font-bold tracking-wide text-starlight uppercase">
+            Built to reach<br />
+            <span class="text-nebula">the stars.</span>
+          </p>
+          <img
+            src={`${import.meta.env.BASE_URL}logo-wna-bg.png`}
+            alt="WNA — White Nebula Esports logo"
+            class="mt-10 w-full max-w-sm rounded-3xl border border-halo nebula-glow"
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <p class="text-sm leading-relaxed text-silver" data-fr="White Nebula Esport est une organisation compétitive dédiée au développement des talents, à la performance et à la construction d'une communauté forte et unie.">
+            White Nebula Esport is a competitive organization dedicated to talent development,
+            performance, and building a strong and united community.
+          </p>
+          <p class="mt-4 text-sm leading-relaxed text-silver" data-fr="À travers nos équipes, nos projets et notre engagement, nous construisons une organisation tournée vers le futur de l'esport.">
+            Through our teams, projects, and commitment, we are building an organization focused
+            on the future of esports.
+          </p>
+          <p
+            class="font-display mt-6 text-lg font-semibold tracking-[0.2em] text-nebula-light uppercase"
+            data-fr="Bienvenue sur le site officiel de White Nebula Esports."
+          >
+            Welcome to White Nebula Esports official website.
+          </p>
+          <ul class="mt-8 flex flex-wrap gap-3">
+            {
+              values.map((value) => (
+                <li class="font-display glass rounded-full px-5 py-2 text-xs font-bold tracking-[0.25em] text-nebula-light uppercase" data-fr={value.fr}>
+                  {value.en}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section id="leadership" data-reveal class="scroll-mt-28 border-t border-halo">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeading
+        step="02 / Leadership"
+        title="The leadership."
+        subtitle="The people and the numbers behind White Nebula Esports. Click a card to read the story."
+      
+        titleFr="La direction."
+        subtitleFr="Les personnes et les chiffres derrière White Nebula Esports. Clique sur une carte pour lire l'histoire."
+      />
+      <div class="mt-12 grid items-center gap-6 lg:grid-cols-[1fr_minmax(16rem,20rem)_1fr]">
+        <dl class="grid grid-cols-2 gap-4">
+          <div class="glass glass-hover p-6 text-center">
+            <dd class="font-display text-3xl font-black text-nebula-light">
+              14,73<span class="text-nebula">&nbsp;€</span>
+            </dd>
+            <dt class="mt-1 text-[10px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr="Gains">
+              Earnings
+            </dt>
+          </div>
+          <div class="glass glass-hover p-6 text-center">
+            <dd class="font-display text-3xl font-black text-nebula-light">
+              <span data-days-since={foundationDate}>{daysAlive}</span>
+              <span class="text-nebula">&nbsp;days</span>
+            </dd>
+            <dt class="mt-1 text-[10px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr="WNA existe depuis">
+              WNA has been alive since
+            </dt>
+          </div>
+          <div class="glass glass-hover p-6 text-center">
+            <dd class="font-display text-2xl font-black text-starlight">
+              MQ Final <span class="text-nebula">2027</span>
+            </dd>
+            <dt class="mt-1 text-[10px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr="Objectif du CEO">
+              CEO objective
+            </dt>
+          </div>
+          <div class="glass glass-hover p-6 text-center">
+            <dd class="font-display text-3xl font-black text-nebula-light">1</dd>
+            <dt class="mt-1 text-[10px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr="Roster de joueurs pro">
+              Roster of Pro Players
+            </dt>
+          </div>
+        </dl>
+        <PersonCard person={{ ...president }} index={0} kind="leadership" />
+        <div class="mx-auto w-full max-w-[15rem]">
+          <PersonCard person={{ ...vicePresident }} index={1} kind="leadership" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS - TIMELINE -->
+  <section id="achievements" data-reveal class="scroll-mt-28 border-t border-halo">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeading
+        step="03 / Achievements"
+        title="The journey."
+        subtitle="Every milestone of White Nebula, from birth to the 2027 objective."
+        titleFr="Le parcours."
+        subtitleFr="Chaque étape de White Nebula, de la naissance à l'objectif 2027."
+      />
+      <ol class="relative mt-12 max-w-3xl space-y-10 border-l border-halo pl-8">
+        {achievements.map((item) => (
+          <li class="relative">
+            <span
+              class="absolute top-1.5 -left-[2.4rem] size-3 rounded-full bg-nebula shadow-[0_0_14px_rgba(140,170,255,0.9)]"
+              aria-hidden="true"
+            >
+            </span>
+            <p class="font-display text-xs font-bold tracking-[0.3em] text-nebula-light uppercase">
+              {item.year}
+            </p>
+            <h3
+              class="font-display mt-1 text-xl font-bold tracking-wide text-starlight uppercase"
+              data-fr={item.titleFr}
+            >
+              {item.title}
+            </h3>
+            <p class="mt-1 text-sm leading-relaxed text-dim" data-fr={item.descriptionFr}>
+              {item.description}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ROSTER — 6 DIVISIONS -->
+  <section id="roster" data-reveal class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeading
+        step="04 / The players"
+        title="Our rosters."
+        subtitle={`${divisions.length} rosters, ${totalPlayers} players. Meet the competitors representing White Nebula.`}
+      
+        titleFr="Nos rosters."
+        subtitleFr={rosterSubFr}
+      />
+
+      <div class="mt-12" role="tablist" aria-label="Divisions">
+        <div class="flex gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {
+            divisions.map((division, index) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${division.id}`}
+                aria-selected={index === 0 ? "true" : "false"}
+                aria-controls={`panel-${division.id}`}
+                data-tab={division.id}
+                class:list={[
+                  "font-display shrink-0 rounded-xl px-5 py-3 text-xs font-bold tracking-[0.2em] uppercase transition",
+                  index === 0
+                    ? "bg-nebula text-void"
+                    : "glass text-dim hover:text-starlight",
+                ]}
+              >
+                {division.name}
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="mt-8">
+          {
+            divisions.map((division, index) => (
+              <div
+                id={`panel-${division.id}`}
+                role="tabpanel"
+                aria-labelledby={`tab-${division.id}`}
+                data-panel={division.id}
+                class:list={["grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5", index !== 0 && "hidden"]}
+              >
+                {
+                  division.players.length === 0 ? (
+                    <div class="glass grid place-items-center rounded-2xl p-10 text-center sm:col-span-2 lg:col-span-3 xl:col-span-5">
+                      <div>
+                        <span class="font-display grid size-12 place-items-center rounded-full border border-nebula/40 text-nebula mx-auto" aria-hidden="true">
+                          <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" d="M12 5v14m-7-7h14"></path>
+                          </svg>
+                        </span>
+                        <p class="font-display mt-4 text-sm font-bold tracking-[0.25em] text-starlight uppercase" data-fr="Annonce du roster bientôt disponible">
+                          Roster announcement coming soon
+                        </p>
+                        <p class="mt-2 text-xs text-dim" data-fr={`La line-up ${division.name} sera révélée ici. Reste à l'écoute.`}>
+                          The {division.name} line-up will be revealed here. Stay tuned.
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    division.players.map((player, playerIndex) => (
+                      <PersonCard
+                        person={{ ...player }}
+                        index={index * 10 + playerIndex}
+                        kind="player"
+                      />
+                    ))
+                  )
+                }
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="mt-8 flex flex-wrap justify-end gap-2">
+          {
+            divisions.map((division, linkIndex) => (
+              <a
+                href={`${import.meta.env.BASE_URL}roster/${division.id}`}
+                data-division-link={division.id}
+                class:list={[
+                  "font-display rounded-lg px-4 py-2 text-[11px] font-bold tracking-[0.2em] uppercase transition",
+                  "border border-nebula/40 bg-nebula/10 text-nebula-light hover:bg-nebula/20",
+                  linkIndex !== 0 && "hidden",
+                ]}
+              >
+                {division.name} →
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAFF — 8 MEMBERS -->
+  <section id="staff" data-reveal class="scroll-mt-28 border-t border-halo">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeading
+        step="05 / The people behind"
+        title="Our staff."
+        subtitle="Eight people working behind the scenes to keep the Nebula moving forward."
+      
+        titleFr="Notre staff."
+        subtitleFr="Huit personnes qui travaillent dans l'ombre pour faire avancer la Nebula."
+      />
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          staff.map((member, index) => (
+            <PersonCard
+              person={{
+                pseudo: member.name,
+                name: member.role,
+                role: "Nebula Staff",
+                photo: member.photo,
+                bio: member.bio,
+                tag: member.tag,
+              }}
+              index={index}
+              kind="staff"
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS — COUNT UP -->
+  <section id="stats" data-reveal class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeading
+        step="06 / Our performance"
+        title="The numbers."
+        subtitle="Our journey. Our ambition. Our results."
+      
+        titleFr="Les chiffres."
+        subtitleFr="Notre parcours. Notre ambition. Nos résultats."
+      />
+      <dl class="mt-12 grid grid-cols-2 gap-5 lg:grid-cols-5">
+        {
+          statistics.map((statistic) => (
+            <CountUp value={statistic.value} suffix={statistic.suffix} label={statistic.label} />
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- MATCHS -->
+  <section id="matchs" data-reveal class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeading
+        step="07 / Matchday"
+        title="The results."
+        subtitle="Our latest battles. Click any match to open the full details."
+      
+        titleFr="Les résultats."
+        subtitleFr="Nos derniers combats. Clique sur un match pour ouvrir tous les détails."
+      />
+      <div class="mt-12 space-y-3">
+        {recentResults.map((match) => (
+          <MatchRow match={match} />
+        ))}
+      </div>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="https://www.youtube.com/@WNAesportbs"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nebula-glow font-display rounded-xl bg-nebula px-10 py-4 text-sm font-bold tracking-[0.25em] text-void uppercase transition hover:brightness-110"
+          data-fr="Voir les derniers matchs"
+        >
+          See the last matches
+        </a>
+        <a
+          href={`${import.meta.env.BASE_URL}matches`}
+          class="font-display rounded-xl border border-nebula/40 bg-nebula/10 px-8 py-4 text-sm font-bold tracking-[0.25em] text-nebula-light uppercase transition hover:bg-nebula/20"
+          data-fr="Historique des matchs"
+        >
+          Match history
+        </a>
+        <span class="text-xs text-faint" data-fr="Streams en direct sur nos chaînes.">Live streams on our channels.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" data-reveal class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeading
+        step="08 / Gallery"
+        title="The gallery."
+        subtitle="Moments, competitions and life inside the Nebula."
+        titleFr="La galerie."
+        subtitleFr="Moments, compétitions et vie de la Nebula."
+      />
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {gallery.map((item) => (
+          <figure
+            class:list={[
+              "glass glass-hover group relative grid min-h-56 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br",
+              item.gradient,
+            ]}
+          >
+            {item.photo && (
+              <img
+                src={item.photo.startsWith("/") ? `${import.meta.env.BASE_URL}${item.photo.slice(1)}` : item.photo}
+                alt={item.title}
+                class="absolute inset-0 size-full object-cover"
+                loading="lazy"
+              />
+            )}
+            <div class="relative px-6 text-center">
+              <span class="font-display rounded-full border border-nebula/40 bg-void/60 px-3 py-1 text-[10px] font-bold tracking-[0.25em] text-nebula-light uppercase">
+                {item.tag}
+              </span>
+              <h3 class="font-display mt-3 text-xl font-bold tracking-wide text-starlight uppercase">
+                {item.title}
+              </h3>
+              {!item.photo && (
+                <p class="mt-2 text-xs text-faint" data-fr="Photos bientôt disponibles">
+                  Photos coming soon
+                </p>
+              )}
+            </div>
+          </figure>
+        ))}
+      </div>
+      <p class="mt-8 text-center text-xs text-faint" data-fr="Les vraies photos arriveront avec les visuels des joueurs et du staff.">
+        Real photos will arrive with the players and staff visuals.
+      </p>
+    </div>
+  </section>
+
+  <!-- SHOP — MISE EN AVANT -->
+  <section id="shop" data-reveal class="relative scroll-mt-28 overflow-hidden border-t border-halo">
+    <div
+      class="pointer-events-none absolute top-[-30%] right-[-10%] size-[28rem] rounded-full bg-nebula/10 blur-[130px]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="relative mx-auto max-w-6xl px-6 py-24">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading
+          step="09 / Official merchandise"
+          title="The shop."
+          subtitle="Represent the Nebula. Wear the ambition."
+        
+        titleFr="La boutique."
+        subtitleFr="Représente la Nebula. Porte l'ambition."
+      />
+        <a
+          href="#"
+          class="font-display rounded-xl border border-nebula/40 bg-nebula/10 px-6 py-3 text-xs font-bold tracking-[0.25em] text-nebula-light uppercase transition hover:bg-nebula/20"
+          data-fr="Voir la boutique"
+        >
+          View full shop
+        </a>
+      </div>
+
+      <a
+        href={featured.url}
+        class="glass glass-hover nebula-glow group mt-12 grid gap-0 overflow-hidden md:grid-cols-2"
+      >
+        <div class="relative grid min-h-64 place-items-center overflow-hidden bg-gradient-to-br from-[#141d3a] via-[#0d1226] to-void">
+          <span
+            class="size-28 rounded-full bg-gradient-to-br from-nebula/50 via-quasar/40 to-comet/40 blur-lg transition-transform duration-500 group-hover:scale-125"
+            aria-hidden="true"
+          >
+          </span>
+          <span class="font-display absolute top-5 left-5 rounded-lg bg-nebula px-3 py-1.5 text-[11px] font-bold tracking-[0.25em] text-void uppercase" data-fr="Nouveau drop">
+            New drop
+          </span>
+        </div>
+        <div class="flex flex-col justify-center p-10">
+          <p class="eyebrow">{featured.category}</p>
+          <h3 class="font-display mt-3 text-4xl font-black tracking-wide text-starlight uppercase transition-colors group-hover:text-nebula-light">
+            {featured.name}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-dim">{featured.description}</p>
+          <div class="mt-6 flex items-center gap-5">
+            <span class="font-display text-3xl font-black text-nebula-light">{featured.price}</span>
+            <span class="font-display rounded-xl bg-nebula px-6 py-3 text-xs font-bold tracking-[0.25em] text-void uppercase transition group-hover:brightness-110" data-fr="Acheter">
+              Buy now
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        {
+          others.map((product) => (
+            <a href={product.url} class="glass glass-hover group flex items-center gap-6 p-6">
+              <span
+                class="grid size-24 shrink-0 place-items-center rounded-2xl border border-halo bg-white/[0.02]"
+                aria-hidden="true"
+              >
+                <span class="size-10 rounded-full bg-gradient-to-br from-nebula/40 via-quasar/30 to-comet/30 blur-md transition-transform duration-500 group-hover:scale-125" />
+              </span>
+              <div class="min-w-0">
+                <p class="text-[11px] font-semibold tracking-[0.25em] text-faint uppercase">
+                  {product.category}
+                </p>
+                <h3 class="font-display mt-1 text-xl font-bold tracking-wide text-starlight uppercase transition-colors group-hover:text-nebula-light">
+                  {product.name}
+                </h3>
+                <p class="mt-1 text-xs text-dim">{product.description}</p>
+                <p class="font-display mt-2 text-lg font-bold text-nebula-light">{product.price}</p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIALS — DISCORD / YOUTUBE / TIKTOK -->
+  <section id="socials" data-reveal class="scroll-mt-28 border-t border-halo bg-white/[0.015]">
+    <div class="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeading
+        step="10 / Stay connected"
+        title="Our socials."
+        subtitle="Follow our journey across the galaxy."
+      
+        titleFr="Nos réseaux."
+        subtitleFr="Suis notre aventure à travers la galaxie."
+      />
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {socials.map((social) => <SocialCard social={social} />)}
+      </div>
+      <div class="mt-6">
+        <DiscordWidget />
+      </div>
+      <LatestVideos />
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" data-reveal class="scroll-mt-28 border-t border-halo">
+    <div class="mx-auto max-w-4xl px-6 py-24">
+      <SectionHeading
+        step="11 / FAQ"
+        title="Questions."
+        subtitle="Everything you need to know before joining the Nebula."
+        titleFr="La FAQ."
+        subtitleFr="Tout ce qu'il faut savoir avant de rejoindre la Nebula."
+      />
+      <div class="mt-12 space-y-3">
+        {faq.map((item) => (
+          <details class="glass group rounded-2xl px-6 py-5 transition-colors open:border-nebula/40">
+            <summary
+              class="font-display flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold tracking-[0.15em] text-starlight uppercase [&::-webkit-details-marker]:hidden"
+              data-fr={item.questionFr}
+            >
+              {item.question}
+              <svg
+                class="size-4 shrink-0 text-nebula transition-transform duration-300 group-open:rotate-180"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" d="M6 9l6 6 6-6"></path>
+              </svg>
+            </summary>
+            <p class="mt-4 text-sm leading-relaxed text-dim" data-fr={item.answerFr}>
+              {item.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS — MISE EN AVANT -->
+  <section id="partners" data-reveal class="relative scroll-mt-28 overflow-hidden border-t border-halo">
+    <div
+      class="pointer-events-none absolute bottom-[-30%] left-[-10%] size-[26rem] rounded-full bg-quasar/10 blur-[120px]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="relative mx-auto max-w-6xl px-6 py-24">
+      <SectionHeading
+        step="12 / Our allies"
+        title="Our partners."
+        subtitle="Together, we go beyond the stars."
+      
+        titleFr="Nos partenaires."
+        subtitleFr="Ensemble, nous allons au-delà des étoiles."
+      />
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          partners.map((partner) => (
+            <a
+              href={partner.url}
+              class="glass glass-hover group grid aspect-3/4 place-items-center p-8 text-center"
+            >
+              <div>
+                <span class="font-display block text-lg font-black tracking-[0.3em] text-silver uppercase transition-colors group-hover:text-nebula-light">
+                  {partner.name}
+                </span>
+                <span class="mt-3 block h-px w-12 mx-auto bg-nebula/40 transition-all duration-300 group-hover:w-24 group-hover:bg-nebula" aria-hidden="true"></span>
+                <span class="font-display mt-3 block text-[10px] font-semibold tracking-[0.3em] text-faint uppercase" data-fr="Partenaire officiel">
+                  Official partner
+                </span>
+              </div>
+            </a>
+          ))
+        }
+        <a
+          href={`mailto:${team.email}?subject=${encodeURIComponent("Partnership")}`}
+          class="group grid aspect-3/4 place-items-center rounded-2xl border border-dashed border-nebula/40 bg-nebula/5 p-8 text-center transition hover:border-nebula hover:bg-nebula/10"
+        >
+          <div>
+            <span class="font-display grid size-12 mx-auto place-items-center rounded-full border border-nebula/40 text-nebula transition group-hover:scale-110" aria-hidden="true">
+              <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" d="M12 5v14m-7-7h14"></path>
+              </svg>
+            </span>
+            <span class="font-display mt-5 block text-sm font-bold tracking-[0.25em] text-nebula-light uppercase" data-fr="Devenir partenaire">
+              Become a partner
+            </span>
+            <span class="mt-2 block text-xs text-dim" data-fr="Construisons quelque chose ensemble.">Let's build something together.</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="mt-16">
+        <h3
+          class="font-display text-xl font-bold tracking-[0.2em] text-starlight uppercase"
+          data-fr="Nos offres de sponsoring"
+        >
+          Sponsorship tiers
+        </h3>
+        <p class="mt-2 text-sm text-dim" data-fr="Des offres simples et accessibles, pensées pour grandir avec nos partenaires.">
+          Simple, accessible offers built to grow with our partners.
+        </p>
+        <div class="mt-8 grid gap-5 lg:grid-cols-3">
+          {sponsorTiers.map((tier) => (
+            <a
+              href={`mailto:${team.email}?subject=${encodeURIComponent(`Partnership — ${tier.name}`)}`}
+              class:list={[
+                "glass glass-hover group relative flex flex-col p-8",
+                tier.featured && "nebula-glow border-nebula/60",
+              ]}
+            >
+              {tier.badge && (
+                <span class="font-display absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-nebula px-4 py-1 text-[10px] font-bold tracking-[0.2em] text-void uppercase" data-fr={tier.badgeFr}>
+                  {tier.badge}
+                </span>
+              )}
+              <p class="font-display text-sm font-bold tracking-[0.25em] text-nebula-light uppercase">
+                {tier.name}
+              </p>
+              <p class="mt-4">
+                <span class="font-display text-4xl font-black text-starlight">{tier.price}</span>
+                <span class="text-xs text-faint" data-fr={tier.periodFr}>{tier.period}</span>
+              </p>
+              <ul class="mt-6 space-y-2.5 text-sm text-dim">
+                {tier.perks.map((perk) => (
+                  <li class="flex items-start gap-2.5">
+                    <svg class="mt-0.5 size-4 shrink-0 text-nebula" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <span data-fr={perk.fr}>{perk.en}</span>
+                  </li>
+                ))}
+              </ul>
+              <span class="font-display mt-8 inline-block rounded-xl border border-nebula/40 bg-nebula/10 px-5 py-2.5 text-center text-xs font-bold tracking-[0.2em] text-nebula-light uppercase transition group-hover:bg-nebula/20" data-fr="Discuter de cette offre">
+                Talk about this offer
+              </span>
+            </a>
+          ))}
+        </div>
+        <p class="mt-8 rounded-2xl border border-nebula/30 bg-nebula/5 px-6 py-4 text-center text-xs leading-relaxed text-silver" data-fr={sponsorNotes.titleFr}>
+          {sponsorNotes.titleEn}
+        </p>
+        <p class="mt-3 text-center text-xs text-faint" data-fr={sponsorNotes.unitFr}>
+          {sponsorNotes.unitEn}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section id="contact" data-reveal class="relative scroll-mt-28 overflow-hidden border-t border-halo bg-white/[0.015]">
+    <div
+      class="pointer-events-none absolute bottom-[-40%] left-1/2 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-nebula/10 blur-[120px]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="relative mx-auto max-w-6xl px-6 py-28 text-center">
+      <p class="eyebrow">13 / Join the universe</p>
+      <h2
+        class="font-display text-glow mt-4 text-5xl font-black tracking-wide text-starlight uppercase sm:text-6xl"
+      >
+        Ready to go<br />
+        <span class="bg-gradient-to-r from-nebula via-nebula-light to-comet bg-clip-text text-transparent">
+          beyond?
+        </span>
+      </h2>
+      <p class="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-dim" data-fr="Tu veux rejoindre l'organisation ou devenir partenaire ? Contacte White Nebula.">
+        Interested in joining our organization or becoming a partner? Get in touch with
+        White Nebula.
+      </p>
+      <form
+        id="contact-form"
+        data-email={team.email}
+        data-web3forms-key={team.web3formsKey}
+        class="glass mx-auto mt-12 max-w-2xl rounded-3xl p-8 text-left"
+      >
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="cf-pseudo" class="font-display block text-[11px] font-bold tracking-[0.25em] text-faint uppercase" data-fr="Pseudo">
+              Pseudo
+            </label>
+            <input
+              id="cf-pseudo"
+              name="pseudo"
+              type="text"
+              required
+              placeholder="Marcito"
+              class="mt-2 w-full rounded-xl border border-halo bg-white/5 px-4 py-3 text-sm text-starlight placeholder:text-faint/60 outline-none transition focus:border-nebula/60"
+            />
+          </div>
+          <div>
+            <label for="cf-subject" class="font-display block text-[11px] font-bold tracking-[0.25em] text-faint uppercase" data-fr="Sujet">
+              Subject
+            </label>
+            <select
+              id="cf-subject"
+              name="subject"
+              class="mt-2 w-full rounded-xl border border-halo bg-white/5 px-4 py-3 text-sm text-starlight outline-none transition focus:border-nebula/60"
+            >
+              <option value="Tryout" data-fr="Essai">Tryout</option>
+              <option value="Staff application" data-fr="Candidature staff">Staff application</option>
+              <option value="Partnership" data-fr="Partenariat">Partnership</option>
+              <option value="Other" data-fr="Autre">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-5">
+          <label for="cf-message" class="font-display block text-[11px] font-bold tracking-[0.25em] text-faint uppercase" data-fr="Message">
+            Message
+          </label>
+          <textarea
+            id="cf-message"
+            name="message"
+            rows="5"
+            required
+            placeholder="..."
+            class="mt-2 w-full rounded-xl border border-halo bg-white/5 px-4 py-3 text-sm text-starlight placeholder:text-faint/60 outline-none transition focus:border-nebula/60"
+          ></textarea>
+        </div>
+        <button
+          type="submit"
+          class="nebula-glow font-display mt-6 w-full rounded-xl bg-nebula px-10 py-4 text-sm font-bold tracking-[0.25em] text-void uppercase transition hover:brightness-110"
+          data-fr="Envoyer le message"
+        >
+          Send message
+        </button>
+        <p id="cf-status" class="mt-4 hidden text-center text-xs font-semibold text-nebula-light"></p>
+        <p class="mt-4 text-center text-xs text-faint" data-fr="Ouvre ton application mail avec le message pré-rempli.">
+          Opens your mail app with the message pre-filled.
+        </p>
+      </form>
+      <p class="mt-6 text-xs text-faint">{team.email}</p>
+    </div>
+  </section>
+
+  <CountUpScript />
+
+  <script>
+    document.querySelectorAll<HTMLElement>("[data-days-since]").forEach((node) => {
+      const start = new Date(`${node.dataset.daysSince}T00:00:00`).getTime();
+      if (Number.isNaN(start)) return;
+      node.textContent = String(Math.max(0, Math.floor((Date.now() - start) / 86_400_000)));
+    });
+
+    const contactForm = document.getElementById("contact-form") as HTMLFormElement | null;
+  const cfStatus = document.getElementById("cf-status");
+
+  function showStatus(textFr: string, textEn: string, isError = false) {
+    if (!cfStatus) return;
+    cfStatus.textContent = document.documentElement.lang === "fr" ? textFr : textEn;
+    cfStatus.classList.remove("hidden");
+    cfStatus.classList.toggle("text-red-300", isError);
+    cfStatus.classList.toggle("text-nebula-light", !isError);
+  }
+
+  function mailtoHref(pseudo: string, subject: string, message: string): string {
+    const email = contactForm?.dataset.email ?? "";
+    return `mailto:${email}?subject=${encodeURIComponent(`[WNA] ${subject} — ${pseudo}`)}&body=${encodeURIComponent(message)}`;
+  }
+
+  contactForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const pseudo =
+      (document.getElementById("cf-pseudo") as HTMLInputElement | null)?.value.trim() || "Anonymous";
+    const subject =
+      (document.getElementById("cf-subject") as HTMLSelectElement | null)?.value || "Contact";
+    const message =
+      (document.getElementById("cf-message") as HTMLTextAreaElement | null)?.value.trim() || "";
+    const key = contactForm.dataset.web3formsKey ?? "";
+    const submitBtn = contactForm.querySelector<HTMLButtonElement>("button[type=submit]");
+
+    // Pas de clé Web3Forms configurée → ouverture de l'application mail pré-remplie.
+    if (!key) {
+      window.location.href = mailtoHref(pseudo, subject, message);
+      return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: key,
+          subject: `[WNA] ${subject} — ${pseudo}`,
+          from_name: `${pseudo} (site White Nebula)`,
+          message: `${message}\n\nSubject: ${subject}\nPseudo: ${pseudo}`,
+        }),
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error("send failed");
+      showStatus("Message envoyé — merci ! Nous te répondrons vite.", "Message sent — thank you! We'll get back to you soon.");
+      contactForm.reset();
+    } catch {
+      showStatus(
+        "Envoi direct impossible — ton application mail s'ouvre avec le message pré-rempli.",
+        "Direct send failed — your mail app opens with the message pre-filled.",
+        true,
+      );
+      window.location.href = mailtoHref(pseudo, subject, message);
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+
+  const tabs = document.querySelectorAll<HTMLButtonElement>("[data-tab]");
+    const panels = document.querySelectorAll<HTMLElement>("[data-panel]");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const id = tab.dataset.tab;
+        tabs.forEach((other) => {
+          const active = other === tab;
+          other.setAttribute("aria-selected", String(active));
+          other.classList.toggle("bg-nebula", active);
+          other.classList.toggle("text-void", active);
+          other.classList.toggle("glass", !active);
+          other.classList.toggle("text-dim", !active);
+        });
+        panels.forEach((panel) => {
+          panel.classList.toggle("hidden", panel.dataset.panel !== id);
+        });
+        document.querySelectorAll("[data-division-link]").forEach((link) => {
+          (link as HTMLElement).classList.toggle("hidden", link.getAttribute("data-division-link") !== id);
+        });
+      });
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,111 @@
+---
+// Dernières vidéos YouTube de la chaîne WNA — chargées côté client via le flux RSS
+// (aucune clé API). Le channelId est résolu automatiquement puis mis en cache.
+---
+
+<div class="mt-16">
+  <div class="flex items-end justify-between gap-4">
+    <h3
+      class="font-display text-xl font-bold tracking-[0.2em] text-starlight uppercase"
+      data-fr="Dernières vidéos"
+    >
+      Latest videos
+    </h3>
+    <a
+      href="https://www.youtube.com/@WNAesportbs"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-xs font-semibold tracking-[0.2em] text-faint uppercase transition-colors hover:text-nebula-light"
+      data-fr="Voir tout sur YouTube →"
+    >
+      See all on YouTube →
+    </a>
+  </div>
+  <div id="yt-videos" class="mt-6 grid gap-5 md:grid-cols-3">
+    <div
+      class="glass grid place-items-center rounded-2xl p-8 text-center text-sm text-dim md:col-span-3"
+      data-fr="Chargement des vidéos…"
+    >
+      Loading videos…
+    </div>
+  </div>
+</div>
+
+<script>
+  const CHANNEL_URL = "https://www.youtube.com/@WNAesportbs";
+  const PROXY = "https://api.allorigins.win/raw?url=";
+  const grid = document.getElementById("yt-videos");
+
+  function formatDate(iso: string): string {
+    const lang = document.documentElement.lang === "fr" ? "fr-FR" : "en-GB";
+    return new Date(iso).toLocaleDateString(lang, { day: "numeric", month: "short", year: "numeric" });
+  }
+
+  function renderError() {
+    if (!grid) return;
+    grid.innerHTML = `
+      <a class="glass glass-hover grid place-items-center rounded-2xl p-8 text-center text-sm text-dim md:col-span-3"
+         href="https://www.youtube.com/@WNAesportbs" target="_blank" rel="noopener noreferrer"
+         data-fr="Vidéos disponibles sur notre chaîne YouTube.">
+        Videos available on our YouTube channel.
+      </a>`;
+  }
+
+  async function fetchText(url: string): Promise<string | null> {
+    try {
+      const res = await fetch(PROXY + encodeURIComponent(url), { signal: AbortSignal.timeout(15_000) });
+      if (!res.ok) return null;
+      return await res.text();
+    } catch {
+      return null;
+    }
+  }
+
+  async function loadVideos() {
+    // 1. Résoudre le channelId (UC…) depuis la page de la chaîne, avec cache local.
+    let channelId = localStorage.getItem("wna-yt-channel");
+    if (!channelId || !channelId.startsWith("UC")) {
+      const html = await fetchText(CHANNEL_URL);
+      channelId =
+        html?.match(/"externalId":"(UC[\w-]{22})"/)?.[1] ??
+        html?.match(/channel\/(UC[\w-]{22})/)?.[1] ??
+        "";
+      if (channelId) localStorage.setItem("wna-yt-channel", channelId);
+    }
+    if (!channelId || !grid) return renderError();
+
+    // 2. Lire le flux RSS de la chaîne (3 dernières vidéos).
+    const xml = await fetchText(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`);
+    if (!xml) return renderError();
+
+    const doc = new DOMParser().parseFromString(xml, "text/xml");
+    const entries = Array.from(doc.querySelectorAll("entry")).slice(0, 3);
+    if (entries.length === 0) return renderError();
+
+    grid.innerHTML = "";
+    for (const entry of entries) {
+      const videoId = entry.querySelector("videoId")?.textContent ?? "";
+      const title = entry.querySelector("title")?.textContent ?? "Untitled";
+      const published = entry.querySelector("published")?.textContent ?? "";
+      const card = document.createElement("a");
+      card.href = `https://www.youtube.com/watch?v=${videoId}`;
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+      card.className = "glass glass-hover group overflow-hidden";
+      card.innerHTML = `
+        <span class="block overflow-hidden">
+          <img src="https://i.ytimg.com/vi/${videoId}/mqdefault.jpg" alt="" loading="lazy"
+               class="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        </span>
+        <span class="block p-5">
+          <span class="yt-title font-display block text-sm font-bold tracking-wide text-starlight uppercase transition-colors group-hover:text-nebula-light"></span>
+          <span class="mt-2 block text-xs text-faint">${formatDate(published)}</span>
+        </span>`;
+      // Titre inséré via textContent pour éviter toute injection HTML.
+      card.querySelector(".yt-title")!.textContent = title;
+      grid.appendChild(card);
+    }
+  }
+
+  loadVideos();
+</script>
