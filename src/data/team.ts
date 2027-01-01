@@ -109,18 +109,6 @@ export const upcomingMatches: Match[] = [
     streamUrl: "https://www.youtube.com/@leolbsfr",
   },
   {
-    id: "m2",
-    division: "hope",
-    opponent: "Solar Flare",
-    tag: "SLF",
-    competition: "Hope League — Week 3",
-    date: "2027-01-10",
-    time: "21:00",
-    status: "upcoming",
-    format: "BO3",
-    streamUrl: "https://www.youtube.com/@leolbsfr",
-  },
-  {
     id: "m3",
     division: "talents",
     opponent: "Neon District",
@@ -165,7 +153,7 @@ export const recentResults: Match[] = [
   },
   {
     id: "r4",
-    division: "development",
+    division: "Development Roster",
     opponent: "Frost Giants",
     tag: "FRG",
     competition: "Development Series — Regional 1",
@@ -206,47 +194,6 @@ export const divisions: Division[] = [
     ],
   },
   {
-    id: "emea-academy",
-    name: "EMEA Academy",
-    players: [
-      {
-        pseudo: "ZEPH",
-        role: "Entry",
-        photo: "/avatars/pp-placeholder.png",
-        bio: "Academy captain and youngest member of the organization. Already outplaying veterans in scrims.",
-    bioFr: "Capitaine de l'Academy et plus jeune membre de l'organisation. Déjà au niveau des vétérans en scrims.",
-      },
-      {
-        pseudo: "ARLO",
-        role: "Aggro",
-        photo: "/avatars/pp-placeholder.png",
-        bio: "Pure mechanics and fearless engagement. A future main-roster star in the making.",
-    bioFr: "Mécaniques pures et engagements sans peur. Une future star du roster principal en devenir.",
-      },
-      {
-        pseudo: "PIXEL",
-        role: "Strategist",
-        photo: "/avatars/pp-placeholder.png",
-        bio: "Studies every tournament replay twice. Turns theory into winning game plans.",
-    bioFr: "Étudie chaque replay de tournoi deux fois. Transforme la théorie en plans de jeu gagnants.",
-      },
-      {
-        pseudo: "DEX",
-        role: "Flex",
-        photo: "/avatars/pp-placeholder.png",
-        bio: "Adapts to any mode, any comp, any opponent. The most complete profile of the academy.",
-    bioFr: "S'adapte à tous les modes, toutes les comps, tous les adversaires. Le profil le plus complet de l'académie.",
-      },
-      {
-        pseudo: "RAVEN",
-        role: "Support",
-        photo: "/avatars/pp-placeholder.png",
-        bio: "Silent but deadly. Makes her teammates better with flawless positioning and vision.",
-    bioFr: "Silencieuse mais redoutable. Rend ses coéquipiers meilleurs grâce à un placement et une vision irréprochables.",
-      },
-    ],
-  },
-  {
     id: "talents",
     name: "Talents Roster",
     players: [
@@ -271,74 +218,31 @@ export const divisions: Division[] = [
     ],
   },
   {
-    id: "hope",
-    name: "Hope Roster",
-    players: [
-      {
-        pseudo: "Track",
-        role: "Competitive Player",
-        photo: "/avatars/pp-placeholder.png",
-        bio: "Profile coming soon.",
-      },
-      {
-        pseudo: "Bodz",
-        role: "Competitive Player",
-        photo: "/avatars/pp-placeholder.png",
-        bio: "Profile coming soon.",
-      },
-      {
-        pseudo: "Diabolo",
-        role: "Competitive Player",
-        photo: "/avatars/pp-placeholder.png",
-        bio: "Profile coming soon.",
-      },
-      {
-        pseudo: "Halo",
-        role: "Competitive Player",
-        photo: "/avatars/pp-placeholder.png",
-        bio: "Profile coming soon.",
-      },
-    ],
-  },
-  {
-    id: "development",
-    name: "Development Roster",
-    players: [
-      {
-        pseudo: "Estyxx",
-        role: "Competitive Player",
-        photo: "/avatars/pp-placeholder.png",
-        bio: "Profile coming soon.",
-      },
-      {
-        pseudo: "Syazyx",
-        role: "Competitive Player",
-        photo: "/avatars/pp-placeholder.png",
-        bio: "Profile coming soon.",
-      },
-      {
-        pseudo: "Lava",
-        role: "Competitive Player",
-        photo: "/avatars/pp-placeholder.png",
-        bio: "Profile coming soon.",
-      },
-      {
-        pseudo: "The Ghost",
-        role: "Competitive Player",
-        photo: "/avatars/pp-placeholder.png",
-        bio: "Profile coming soon.",
-      },
-    ],
-  },
-  {
-    id: "future",
-    name: "Future Roster",
-    players: [],
-  },
-  {
     id: "academic",
     name: "Academic Roster",
-    players: [],
+    players: [
+      {
+        pseudo: "NOVA",
+        role: "Competitive Player",
+        photo: "/avatars/pp-placeholder.png",
+        bio: "Profile coming soon.",
+        bioFr: "Profil bientôt disponible.",
+      },
+      {
+        pseudo: "ORBIT",
+        role: "Competitive Player",
+        photo: "/avatars/pp-placeholder.png",
+        bio: "Profile coming soon.",
+        bioFr: "Profil bientôt disponible.",
+      },
+      {
+        pseudo: "ECLIPSE",
+        role: "Competitive Player",
+        photo: "/avatars/pp-placeholder.png",
+        bio: "Profile coming soon.",
+        bioFr: "Profil bientôt disponible.",
+      },
+    ],
   },
 ];
 
@@ -438,12 +342,12 @@ export const achievements: Achievement[] = [
   },
   {
     year: "2026",
-    title: "6 rosters & growing",
-    titleFr: "6 rosters et ça continue",
+    title: "3 rosters & growing",
+    titleFr: "3 rosters et ça continue",
     description:
-      "The organization expands with Talents, Hope, Development and Academy divisions to grow every talent.",
+      "The organization focuses on three divisions — EMEA, Talents and Academic — to grow every talent.",
     descriptionFr:
-      "L'organisation s'agrandit avec les divisions Talents, Hope, Development et Academy pour faire grandir chaque talent.",
+      "L'organisation se concentre sur trois divisions — EMEA, Talents et Academic — pour faire grandir chaque talent.",
   },
   {
     year: "2027",
