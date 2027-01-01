@@ -1,0 +1,122 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MatchRow from "../components/MatchRow.astro";
+import { matchHistory, divisions } from "../data/team";
+
+const wins = matchHistory.filter((match) => match.status === "win").length;
+const losses = matchHistory.filter((match) => match.status === "loss").length;
+const played = matchHistory.length;
+const rosterIds = [...new Set(matchHistory.map((match) => match.division))];
+const rosterName = (id: string) => divisions.find((division) => division.id === id)?.name ?? id;
+---
+
+<BaseLayout
+  title="Match history — White Nebula Esports"
+  description="Every official match of White Nebula Esports: results, scores, map by map and win/loss record per roster."
+>
+  <section class="relative overflow-hidden">
+    <div
+      class="animate-drift pointer-events-none absolute top-[-30%] left-1/2 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-[#3d528f]/25 blur-[130px]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="relative mx-auto max-w-4xl px-6 pt-40 pb-12 text-center">
+      <a
+        href={`${import.meta.env.BASE_URL}#matchs`}
+        class="font-display inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-dim uppercase transition-colors hover:text-nebula-light"
+      >
+        <svg class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6-6-6 6-6"></path>
+        </svg>
+        <span data-fr="Retour à l'accueil">Back home</span>
+      </a>
+      <p class="eyebrow mt-8">Match history</p>
+      <h1
+        class="font-display text-glow mt-4 text-5xl font-black tracking-wide text-starlight uppercase sm:text-6xl"
+        data-fr="Chaque combat compte."
+      >
+        Every battle counts.
+      </h1>
+      <p class="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-dim" data-fr="Le parcours complet de White Nebula : résultats, scores, carte par carte. Clique sur un match pour tous les détails.">
+        The full White Nebula journey: results, scores, map by map. Click any match for the full details.
+      </p>
+
+      <dl class="mx-auto mt-10 grid max-w-2xl grid-cols-3 gap-4">
+        <div class="glass px-4 py-6">
+          <dd class="font-display text-4xl font-black text-starlight">{played}</dd>
+          <dt class="mt-1 text-[11px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr="Matchs joués">Matches played</dt>
+        </div>
+        <div class="glass px-4 py-6">
+          <dd class="font-display text-4xl font-black text-emerald-300">{wins}<span class="text-sm text-faint">W</span></dd>
+          <dt class="mt-1 text-[11px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr="Victoires">Victories</dt>
+        </div>
+        <div class="glass px-4 py-6">
+          <dd class="font-display text-4xl font-black text-red-300">{losses}<span class="text-sm text-faint">L</span></dd>
+          <dt class="mt-1 text-[11px] font-semibold tracking-[0.25em] text-faint uppercase" data-fr="Défaites">Defeats</dt>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="border-t border-halo">
+    <div class="mx-auto max-w-4xl px-6 py-16">
+      <div class="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Filter by roster">
+        <button
+          type="button"
+          data-filter="all"
+          class="font-display rounded-xl bg-nebula px-5 py-2.5 text-xs font-bold tracking-[0.2em] text-void uppercase transition"
+          data-fr="Tous"
+        >
+          All
+        </button>
+        {
+          rosterIds.map((id) => (
+            <button
+              type="button"
+              data-filter={id}
+              class="font-display glass rounded-xl px-5 py-2.5 text-xs font-bold tracking-[0.2em] text-dim uppercase transition hover:text-starlight"
+            >
+              {rosterName(id)}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 space-y-3">
+        {
+          matchHistory.map((match) => (
+            <div data-match-division={match.division}>
+              <MatchRow match={match} />
+            </div>
+          ))
+        }
+      </div>
+
+      <p class="mt-10 text-center text-xs text-faint" data-fr="Chaque nouveau résultat ajouté par le staff apparaît automatiquement ici.">
+        Every new result added by the staff appears here automatically.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+    const items = document.querySelectorAll<HTMLElement>("[data-match-division]");
+
+    function setFilter(id: string) {
+      buttons.forEach((button) => {
+        const active = button.dataset.filter === id;
+        button.classList.toggle("bg-nebula", active);
+        button.classList.toggle("text-void", active);
+        button.classList.toggle("glass", !active);
+        button.classList.toggle("text-dim", !active);
+      });
+      items.forEach((item) => {
+        item.classList.toggle("hidden", id !== "all" && item.dataset.matchDivision !== id);
+      });
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => setFilter(button.dataset.filter ?? "all"));
+    });
+  </script>
+</BaseLayout>

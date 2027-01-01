@@ -1,0 +1,37 @@
+---
+import { marqueeWords, upcomingMatches } from "../data/team";
+
+const next = upcomingMatches[0];
+const nextLabel = next
+  ? `Next match — White Nebula vs ${next.opponent} · ${new Date(`${next.date}T00:00:00`).toLocaleDateString("en-GB", { day: "2-digit", month: "short" })} · ${next.time} CET`
+  : null;
+
+const base = nextLabel ? [nextLabel, ...marqueeWords] : marqueeWords;
+const words = [...base, ...base];
+---
+
+<div class="relative overflow-hidden border-y border-halo py-5" aria-hidden="true">
+  <div class="animate-marquee flex w-max items-center gap-10">
+    {
+      words.map((word, index) => (
+        <span
+          class:list={[
+            "font-display flex items-center gap-10 text-xl font-bold tracking-[0.3em] uppercase whitespace-nowrap",
+            nextLabel && word === nextLabel
+              ? "text-starlight"
+              : "text-dim/70",
+          ]}
+        >
+          {nextLabel && word === nextLabel && (
+            <span class="relative flex size-2">
+              <span class="absolute inline-flex size-full animate-ping rounded-full bg-red-400 opacity-75" />
+              <span class="relative inline-flex size-2 rounded-full bg-red-500" />
+            </span>
+          )}
+          {word}
+          <span class="text-nebula/60">✦</span>
+        </span>
+      ))
+    }
+  </div>
+</div>

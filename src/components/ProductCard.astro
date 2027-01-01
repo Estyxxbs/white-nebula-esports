@@ -1,0 +1,40 @@
+---
+import type { Product } from "../data/team";
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+<a
+  href={product.url}
+  class="glass glass-hover group flex flex-col p-6"
+>
+  <div
+    class="relative grid aspect-4/3 place-items-center overflow-hidden rounded-xl border border-halo bg-white/[0.02]"
+    aria-hidden="true"
+  >
+    <span
+      class="size-16 rounded-full bg-gradient-to-br from-nebula/40 via-quasar/30 to-comet/30 blur-md transition-transform duration-500 group-hover:scale-125"
+    ></span>
+  </div>
+  <p class="mt-5 text-[11px] font-semibold tracking-[0.25em] text-faint uppercase">
+    {product.category}
+  </p>
+  <h3
+    class="font-display mt-1.5 text-xl font-bold tracking-wide text-starlight uppercase transition-colors group-hover:text-nebula-light"
+  >
+    {product.name}
+  </h3>
+  <p class="mt-1 text-xs leading-relaxed text-dim">{product.description}</p>
+  <div class="mt-4 flex items-center justify-between">
+    <span class="font-display text-lg font-bold text-nebula-light">{product.price}</span>
+    <span
+      class="font-display text-xs font-semibold tracking-[0.2em] text-dim uppercase transition-colors group-hover:text-nebula"
+    >
+      Buy →
+    </span>
+  </div>
+</a>

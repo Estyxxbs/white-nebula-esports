@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://estyxxbs.github.io/white-nebula-esports/sitemap.xml
