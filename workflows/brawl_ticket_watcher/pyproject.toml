@@ -1,0 +1,28 @@
+[project]
+name = "brawl-ticket-watcher"
+version = "0.1.0"
+description = "Surveillance des sources officielles de billetterie Brawl Stars 2027"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mistralai-workflows>=4.5.0,<5.0.0",
+    "playwright>=1.66.1,<2.0.0",
+    "pydantic>=2.14.4,<3.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2.0,<10.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/brawl_ticket_watcher"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
